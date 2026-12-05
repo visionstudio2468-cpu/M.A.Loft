@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOFT MAHMOUD AWAD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serifLux: ['Georgia', 'Times New Roman', 'serif']
+          },
+          colors: {
+            obsidian: '#111318',
+            charcoal: '#1C1F26',
+            surface: '#232730',
+            gold: '#B91C1C',
+            goldLight: '#DC2626'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(161, 161, 170, 0.12), transparent 48%),
+        radial-gradient(circle at 85% 18%, rgba(113, 113, 122, 0.10), transparent 44%),
+        #27272A;
+      color: #F4F4F6;
+      padding-top: 0.75rem;
+      padding-bottom: 1.5rem;
+      overflow-x: hidden;
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    .loft-section-card {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .loft-section-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.5);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .loft-section-card:active {
+      transform: translateY(2px) scale(0.97);
+      transition-duration: 0.08s;
+    }
+
+    .card-stock-vivid {
+      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    }
+
+    .card-breeding-vivid {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    }
+
+    .card-feed-vivid {
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+    }
+
+    .card-treatments-vivid {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+    }
+
+    .card-race-vivid {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    }
+
+    .card-cocks-vivid {
+      background-color: #2563EB;
+    }
+
+    .card-hens-vivid {
+      background-color: #991B1B;
+    }
+
+    .cock-item-card,
+    .hen-item-card {
+      background-color: #14161B;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+      margin-top: -6px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .cock-item-card:hover,
+    .hen-item-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.38);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes racingPulse {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.98);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+    }
+
+    .racing-pigeons-pulse {
+      display: inline-block;
+      animation: racingPulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes cardBasicStep {
+      0%, 40%, 100% {
+        transform: translateY(0);
+      }
+      18% {
+        transform: translateY(3px);
+      }
+    }
+
+    @keyframes sectionPageFlipIn {
+      0% {
+        opacity: 0.25;
+        transform: perspective(1100px) rotateY(-24deg) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1100px) rotateY(0deg) scale(1);
+      }
+    }
+
+    .section-page-flip {
+      transform-origin: left center;
+      backface-visibility: hidden;
+      animation: sectionPageFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .home-card-cascade {
+      animation: cardBasicStep 2.4s ease-in-out infinite;
+    }
+
+    button:hover, label:hover {
+      filter: brightness(1.06);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #B91C1C !important;
+    }
+
+    @media print {
+      body > *:not(#pedigreeImageViewerModal) {
+        display: none !important;
+      }
+      #pedigreeImageViewerModal {
+        position: static !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      #pedigreeImageViewerModal .bg-charcoal {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-zinc-100 antialiased selection:bg-gold/30 selection:text-goldLight">
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-charcoal border border-red-700/80 text-red-500 px-4 py-2.5 rounded-2xl shadow-2xl text-center text-sm font-semibold"></div>
+
+  <!-- Delete Confirmation Modal (Yes / No) -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="w-full max-w-sm bg-charcoal border border-red-700/80 rounded-2xl p-5 flex flex-col gap-4 shadow-2xl text-center">
+      <h3 class="text-base font-extrabold text-white">Are you sure you want to delete?</h3>
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <button type="button" id="confirmDeleteYesBtn" class="px-6 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold cursor-pointer">
+          Yes
+        </button>
+        <button type="button" onclick="closeDeleteConfirmModal()" class="px-6 py-2 rounded-xl bg-surface border border-blue-500/40 hover:border-blue-400 text-zinc-200 text-sm font-bold cursor-pointer">
+          No
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto Backup Prompt Modal -->
+  <div id="autoBackupPromptModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/80 rounded-2xl p-5 flex flex-col gap-3.5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-red-700/30 pb-2.5">
+        <h3 class="text-base font-bold text-red-500">حفظ نسخة احتياطية (ملف أو Drive)</h3>
+        <button type="button" onclick="closeAutoBackupPromptModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+        تم حفظ التعديل محلياً على جهازك. يمكنك تصدير ملف <strong class="text-blue-400">JSON</strong> الآن لحفظه على الهاتف أو رفعه على <strong class="text-red-500">Drive</strong>.
+      </p>
+      <div class="flex flex-wrap items-center justify-start gap-2 pt-1">
+        <button type="button" onclick="triggerExportAndOpenDrive()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-red-700 text-white text-xs font-extrabold hover:from-blue-500 hover:to-red-800 cursor-pointer">
+          تصدير النسخة وفتح Drive
+        </button>
+        <button type="button" onclick="triggerExportOnlyFromPrompt()" class="px-3.5 py-2 rounded-xl bg-surface border border-blue-400/50 text-blue-300 text-xs font-bold hover:border-blue-400 cursor-pointer">
+          تصدير JSON فقط
+        </button>
+        <button type="button" onclick="closeAutoBackupPromptModal()" class="px-3.5 py-2 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-semibold hover:text-white cursor-pointer">
+          لاحقاً
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <main id="homeView" class="min-h-screen w-full max-w-2xl mx-auto px-4 pt-4 pb-6 flex flex-col items-center justify-between gap-4">
+    <header class="w-full mt-4 py-2 flex flex-col items-center justify-center text-center">
+      <h1 class="font-sans text-lg sm:text-xl font-extrabold tracking-[0.12em] uppercase text-white leading-tight">
+        LOFT MAHMOUD AWAD
+      </h1>
+      <div class="font-sans text-[11px] font-normal text-blue-300/85 tracking-[0.22em] mt-1">
+        <span class="racing-pigeons-pulse">RACING PIGEONS</span>
+      </div>
+    </header>
+
+    <section id="homeCardsSection" class="w-full my-auto grid grid-cols-2 gap-3">
+      <button type="button" onclick="openView('stockHomeView')" class="loft-section-card home-card-cascade card-stock-vivid rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+          <svg width="18" height="18" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5"/>
+            <path d="M12 12v9"/>
+            <path d="M12 12L4 7.5"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-sans text-xs sm:text-sm font-extrabold tracking-normal text-white truncate">STOCK</span>
+          <span class="text-[11px] text-white/85 truncate">Cocks & Hens</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openView('breedingView')" class="loft-section-card home-card-cascade card-breeding-vivid rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+          <svg width="18" height="18" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="12" r="5"/>
+            <circle cx="15" cy="12" r="5"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-sans text-xs sm:text-sm font-extrabold tracking-normal text-white truncate">BREEDING</span>
+          <span class="text-[11px] text-white/85 truncate">Pairs & Pedigrees</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openView('feedView')" class="loft-section-card home-card-cascade card-feed-vivid rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+          <svg width="18" height="18" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-sans text-xs sm:text-sm font-extrabold tracking-normal text-white truncate">FEED</span>
+          <span class="text-[11px] text-white/85 truncate">Mixes & Grains</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openView('treatmentsView')" class="loft-section-card home-card-cascade card-treatments-vivid rounded-2xl p-3.5 flex items-center gap-3 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+          <svg width="18" height="18" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/>
+            <path d="M8.5 8.5l7 7"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-sans text-[11px] sm:text-xs font-extrabold tracking-normal text-white truncate">TREATMENTS</span>
+          <span class="text-[11px] text-white/85 truncate">Care & Dosage</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openView('raceScheduleView')" class="loft-section-card home-card-cascade card-race-vivid col-span-2 w-full rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+            <svg width="18" height="18" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-sans text-xs sm:text-sm font-extrabold tracking-normal text-white truncate">PIGEON RACE SCHEDULE</span>
+            <span class="text-[11px] text-white/85 truncate">الجدول الأسبوعي والاستقبال</span>
+          </div>
+        </div>
+        <span class="text-white/85 text-sm font-bold">→</span>
+      </button>
+    </section>
+
+    <footer class="w-full bg-charcoal border border-white/10 rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-xs text-zinc-300 text-center shadow-lg">
+      <div class="w-full grid grid-cols-2 gap-2">
+        <button type="button" onclick="exportBackupJSON()" class="w-full py-2 px-3 rounded-xl bg-surface border border-red-700/50 text-zinc-100 font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <svg width="15" height="15" class="w-3.5 h-3.5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+        <label class="w-full py-2 px-3 rounded-xl bg-surface border border-blue-500/30 text-zinc-100 font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <svg width="15" height="15" class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Import JSON</span>
+          <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== STOCK CATEGORY VIEW ==================== -->
+  <section id="stockHomeView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" aria-label="Home" title="Home" onclick="openView('homeView')" class="w-9 h-9 rounded-full bg-zinc-800/95 border border-zinc-600/70 text-zinc-200 hover:bg-zinc-700 hover:border-zinc-400 shadow-md cursor-pointer flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <button type="button" aria-label="Add Bird" title="Add Bird" onclick="openAddBirdModal('male')" class="w-9 h-9 rounded-full bg-zinc-800/95 border border-zinc-600/70 text-zinc-200 hover:bg-zinc-700 hover:border-zinc-400 shadow-md cursor-pointer flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-10">
+      <button type="button" onclick="openStockCategoryPage('male')" class="loft-section-card card-cocks-vivid rounded-2xl p-5 flex items-center justify-between cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-lg font-extrabold text-white">
+            ♂
+          </div>
+          <div class="flex flex-col text-left">
+            <span class="text-base font-extrabold text-white tracking-wide">COCKS</span>
+            <span class="text-xs text-white/85">الذكور</span>
+          </div>
+        </div>
+        <span id="cocksBadge" class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-sm font-extrabold">0</span>
+      </button>
+
+      <button type="button" onclick="openStockCategoryPage('female')" class="loft-section-card card-hens-vivid rounded-2xl p-5 flex items-center justify-between cursor-pointer">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-lg font-extrabold text-white">
+            ♀
+          </div>
+          <div class="flex flex-col text-left">
+            <span class="text-base font-extrabold text-white tracking-wide">HENS</span>
+            <span class="text-xs text-white/85">الإناث</span>
+          </div>
+        </div>
+        <span id="hensBadge" class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-sm font-extrabold">0</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== STOCK LIST VIEW ==================== -->
+  <section id="stockListView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" aria-label="Stock" title="Stock" onclick="openView('stockHomeView')" class="w-9 h-9 rounded-full bg-zinc-800/95 border border-zinc-600/70 text-zinc-200 hover:bg-zinc-700 hover:border-zinc-400 shadow-md cursor-pointer flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <button type="button" aria-label="Add Bird" title="Add Bird" onclick="openAddBirdModal(currentStockGender)" class="w-9 h-9 rounded-full bg-zinc-800/95 border border-zinc-600/70 text-zinc-200 hover:bg-zinc-700 hover:border-zinc-400 shadow-md cursor-pointer flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="w-full">
+      <input
+        id="stockSearchInput"
+        type="text"
+        oninput="renderStockList()"
+        placeholder="Search by ring #, year, or producer..."
+        class="w-full bg-charcoal border border-blue-500/35 focus:border-red-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-400 outline-none"
+      />
+    </div>
+
+    <div id="stockListContainer" class="flex flex-col gap-3"></div>
+  </section>
+
+  <!-- ==================== BIRD DETAIL VIEW ==================== -->
+  <section id="birdDetailView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" aria-label="Back" title="Back" onclick="openStockCategoryPage(currentStockGender)" class="w-9 h-9 rounded-full bg-zinc-800/95 border border-zinc-600/70 text-zinc-200 hover:bg-zinc-700 hover:border-zinc-400 shadow-md cursor-pointer flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button id="detailPedigreeBtn" type="button" class="px-2.5 py-1 rounded-lg bg-blue-600/25 border border-blue-400/70 text-blue-200 text-[10px] font-bold hover:bg-blue-600/40 cursor-pointer">
+          Pedigree
+        </button>
+        <button id="editBirdBtn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-500/70 text-zinc-100 text-[10px] font-bold hover:border-zinc-300 cursor-pointer">
+          Edit
+        </button>
+        <button id="deleteBirdBtn" type="button" class="px-2.5 py-1 rounded-lg bg-red-900 border border-red-700 text-red-100 text-[10px] font-bold cursor-pointer">
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <div id="birdDetailContent" class="flex flex-col gap-4"></div>
+  </section>
+
+  <!-- ==================== BREEDING VIEW ==================== -->
+  <section id="breedingView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-2.5 py-1 rounded-lg bg-charcoal border border-blue-500/45 text-blue-300 text-xs font-semibold hover:border-blue-400 cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl font-bold text-white tracking-wider">BREEDING</h2>
+      <button type="button" onclick="openAddPairModal()" class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-[11px] font-extrabold hover:bg-red-800 cursor-pointer">
+        + Add Pair
+      </button>
+    </div>
+
+    <div class="w-full">
+      <input
+        id="breedingSearchInput"
+        type="text"
+        oninput="renderBreedingList()"
+        placeholder="Search breeding ring #..."
+        class="w-full bg-charcoal border border-blue-500/35 focus:border-red-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-400 outline-none"
+      />
+    </div>
+
+    <div id="breedingListContainer" class="flex flex-col gap-3"></div>
+  </section>
+
+  <!-- ==================== FEED VIEW ==================== -->
+  <section id="feedView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-2.5 py-1 rounded-lg bg-charcoal border border-blue-500/45 text-blue-300 text-xs font-semibold hover:border-blue-400 cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl font-bold text-white tracking-wider">FEED <span class="text-sm text-zinc-300" dir="rtl">(العلف)</span></h2>
+      <button type="button" onclick="openNewFeedTypeModal()" class="px-2 py-0.5 rounded bg-red-800/60 border border-red-700 text-[10px] font-bold text-red-200 hover:bg-red-800 cursor-pointer" dir="rtl">
+        إضافة
+      </button>
+    </div>
+
+    <div id="feedMixesContainer" class="flex flex-col gap-4" dir="rtl"></div>
+  </section>
+
+  <!-- ==================== NEW FEED TYPE MODAL ==================== -->
+  <div id="newFeedTypeModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/70 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="newFeedTypeModalTitle" class="text-base font-bold text-red-500">إضافة نوع جديد</h3>
+        <button type="button" onclick="closeNewFeedTypeModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleNewFeedTypeSubmit(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="editingFeedMixId" />
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم العلّفة / النوع</label>
+          <input id="newFeedMixName" type="text" required placeholder="مثال: علّفة سباق أو علّفة قطر" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs text-zinc-300">المحتويات (الكيلو والنوع)</label>
+            <button type="button" onclick="addNewFeedModalRow()" class="px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-400/50 text-[11px] font-bold text-blue-300 cursor-pointer">
+              + بند
+            </button>
+          </div>
+          <div id="newFeedModalItemsList" class="flex flex-col gap-2 max-h-60 overflow-y-auto"></div>
+        </div>
+        <div class="flex justify-start gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold hover:bg-red-800 cursor-pointer">حفظ</button>
+          <button type="button" onclick="closeNewFeedTypeModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-xs font-semibold cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TREATMENTS VIEW ==================== -->
+  <section id="treatmentsView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="openView('homeView')" class="px-2.5 py-1 rounded-lg bg-charcoal border border-blue-500/45 text-blue-300 text-xs font-semibold hover:border-blue-400 cursor-pointer">
+        ← Home
+      </button>
+      <h2 class="font-serifLux text-xl font-bold text-white tracking-wider">TREATMENTS <span class="text-sm text-zinc-300" dir="rtl">(العلاجات)</span></h2>
+      <button type="button" aria-label="إضافة علاج" title="إضافة علاج" onclick="openTreatmentModal()" class="p-1.5 rounded-lg bg-red-800/60 border border-red-700 text-red-200 hover:bg-red-800 cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+      </button>
+    </div>
+    <div id="treatmentsListContainer" class="flex flex-col gap-3"></div>
+  </section>
+
+  <!-- ==================== PIGEON RACE SCHEDULE VIEW ==================== -->
+  <section id="raceScheduleView" class="hidden min-h-screen w-full max-w-2xl mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" id="raceScheduleBackBtn" onclick="handleRaceScheduleBack()" class="px-2 py-1 rounded-lg bg-charcoal border border-blue-500/45 text-blue-300 text-[11px] font-semibold hover:border-blue-400 cursor-pointer">
+        ← Home
+      </button>
+      <h2 id="raceScheduleHeaderTitle" class="font-serifLux text-lg sm:text-xl font-bold text-white tracking-wider text-center">PIGEON RACE</h2>
+      <button type="button" id="raceSchedulePrimaryActionBtn" onclick="handleRaceSchedulePrimaryAction()" class="px-2 py-1 rounded-lg bg-red-800/60 border border-red-700 text-red-200 text-[10px] font-extrabold hover:bg-red-800 cursor-pointer" dir="rtl">
+        + إضافة ملف
+      </button>
+    </div>
+
+    <div id="raceScheduleListContainer" class="flex flex-col gap-4" dir="rtl"></div>
+  </section>
+
+  <!-- ==================== EDIT CUSTOM SLOT MODAL ==================== -->
+  <div id="editCustomSlotModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/70 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-red-500">تعديل الخانة</h3>
+        <button type="button" onclick="closeEditCustomSlotModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleEditCustomSlotSubmit(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="editSlotFileId" />
+        <input type="hidden" id="editSlotId" />
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم الخانة</label>
+          <input id="editSlotTitleInput" type="text" required class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">المحتوى</label>
+          <textarea id="editSlotContentInput" rows="4" placeholder="اكتب هنا..." class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none"></textarea>
+        </div>
+        <div class="flex justify-start gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold hover:bg-red-800 cursor-pointer">حفظ</button>
+          <button type="button" onclick="closeEditCustomSlotModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-xs font-semibold cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD SCHEDULE WEEK MODAL ==================== -->
+  <div id="addScheduleWeekModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/70 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-red-500">إضافة أسبوع جديد</h3>
+        <button type="button" onclick="closeAddScheduleWeekModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleAddScheduleWeekSubmit(event)" class="flex flex-col gap-3">
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم الأسبوع</label>
+          <input id="newScheduleWeekTitle" type="text" required placeholder="مثال: الأسبوع الثالث" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div class="flex justify-start gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold hover:bg-red-800 cursor-pointer">إضافة</button>
+          <button type="button" onclick="closeAddScheduleWeekModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-xs font-semibold cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD RACE FILE MODAL ==================== -->
+  <div id="addRaceFileModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" dir="rtl">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/70 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-red-500">إضافة ملف جديد</h3>
+        <button type="button" onclick="closeAddRaceFileModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleAddRaceFileSubmit(event)" class="flex flex-col gap-3">
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم الملف</label>
+          <input id="newRaceFileTitle" type="text" required placeholder="مثال: التجهيز / الملاحظات" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+        </div>
+        <div class="flex justify-start gap-2 pt-1">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-extrabold hover:bg-red-800 cursor-pointer">إضافة</button>
+          <button type="button" onclick="closeAddRaceFileModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-xs font-semibold cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT BIRD MODAL ==================== -->
+  <div id="birdModal" class="fixed inset-0 z-50 hidden bg-black/80 overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-2xl mx-auto bg-charcoal border border-red-700/70 rounded-2xl p-4 sm:p-6 flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-blue-500/20 pb-3">
+        <div class="flex items-center gap-2.5">
+          <h3 id="birdModalTitle" class="font-serifLux text-lg font-bold text-red-500">Add Bird</h3>
+          <label class="py-1.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">
+            Choose Photo
+            <input id="pedigreePhotoInput" type="file" accept="image/*" onchange="handlePedigreePhotoSelect(event)" class="hidden" />
+          </label>
+        </div>
+        <button type="button" onclick="closeBirdModal()" class="text-zinc-400 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+
+      <form id="birdForm" onsubmit="handleBirdFormSubmit(event)" class="flex flex-col gap-4">
+        <input type="hidden" id="editingBirdId" />
+
+        <!-- OCR Photo Crop Import -->
+        <div id="ocrCropWorkbench" class="hidden bg-obsidian/90 border border-blue-500/30 rounded-2xl p-3.5 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="ocrTargetFieldSelect" onchange="refreshOcrTargetSelectColors()" class="flex-1 min-w-[180px] bg-charcoal border border-blue-500/40 rounded-xl px-3 py-1.5 text-xs text-white outline-none">
+              <option value="birdDetails">The Bird</option>
+              <option value="gen2_sire">Sire (الأب)</option>
+              <option value="gen2_dam">Dam (الأم)</option>
+              <option value="gen3_ss">أب الأب</option>
+              <option value="gen3_sd">أم الأب</option>
+              <option value="gen3_ds">أب الأم</option>
+              <option value="gen3_dd">أم الأم</option>
+              <option value="gen4_1">Gen 4 #1</option>
+              <option value="gen4_2">Gen 4 #2</option>
+              <option value="gen4_3">Gen 4 #3</option>
+              <option value="gen4_4">Gen 4 #4</option>
+              <option value="gen4_5">Gen 4 #5</option>
+              <option value="gen4_6">Gen 4 #6</option>
+              <option value="gen4_7">Gen 4 #7</option>
+              <option value="gen4_8">Gen 4 #8</option>
+            </select>
+            <button type="button" onclick="clearAllOcrBoxes()" class="px-3 py-1.5 rounded-xl bg-zinc-800 border border-zinc-600 text-zinc-200 text-xs font-bold cursor-pointer">
+              Clear Boxes
+            </button>
+            <div class="flex items-center gap-1 bg-charcoal border border-zinc-700 rounded-xl px-2 py-1">
+              <button type="button" onclick="adjustOcrZoom(-0.25)" title="Zoom Out" class="px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-extrabold cursor-pointer">
+                −
+              </button>
+              <span id="ocrZoomLabel" class="text-[11px] font-bold text-zinc-200 min-w-[44px] text-center">100%</span>
+              <button type="button" onclick="adjustOcrZoom(0.25)" title="Zoom In" class="px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-extrabold cursor-pointer">
+                +
+              </button>
+              <button type="button" onclick="resetOcrZoom()" title="Reset Zoom" class="px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-[10px] font-bold cursor-pointer">
+                Reset
+              </button>
+            </div>
+            <button type="button" id="toggleOcrFullscreenBtn" onclick="toggleOcrFullscreen()" class="px-3 py-1.5 rounded-xl bg-blue-600/25 border border-blue-400/60 text-blue-200 text-xs font-extrabold hover:bg-blue-600/40 cursor-pointer">
+              Full Screen
+            </button>
+          </div>
+          <div id="ocrStatusLabel" class="text-[11px] text-zinc-400"></div>
+          <div id="ocrCanvasScrollWrapper" class="w-full max-h-[420px] overflow-auto rounded-xl border border-zinc-700 bg-white">
+            <canvas id="ocrSelectionCanvas" class="block h-auto touch-none cursor-crosshair"></canvas>
+          </div>
+          <button type="button" id="runBatchOcrBtn" onclick="runBatchOcrExtraction()" class="w-full py-2 px-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold cursor-pointer transition">
+            Import Text
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Bred By</label>
+            <input id="birdBredBy" type="text" placeholder="e.g. Mahmoud Awad" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Origin</label>
+            <input id="birdOrigin" type="text" placeholder="EG / NL / BE" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Year</label>
+            <input id="birdYear" type="text" placeholder="24 / 26" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Ring Number *</label>
+            <input id="birdRing" type="text" required placeholder="e.g. 101" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Gender *</label>
+            <select id="birdGender" required class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none">
+              <option value="male">Cock (♂)</option>
+              <option value="female">Hen (♀)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Color / Strain</label>
+            <input id="birdColor" type="text" placeholder="Blue Bar / Checker" class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Bird Details & Achievements</label>
+          <textarea id="birdDetails" rows="3" placeholder="Results, bloodline, racing notes..." class="w-full bg-obsidian border border-blue-500/35 focus:border-red-700 rounded-xl px-3 py-2 text-sm text-white outline-none"></textarea>
+        </div>
+
+        <!-- 4-Generation Pedigree Ancestors -->
+        <div class="bg-obsidian/80 border border-red-700/35 rounded-2xl p-3.5 flex flex-col gap-3">
+          <div class="text-xs font-extrabold text-red-500 tracking-wide uppercase">Pedigree Ancestors</div>
+
+          <!-- Gen 2 -->
+          <details open class="bg-charcoal border border-blue-500/30 rounded-xl p-2.5">
+            <summary class="text-xs font-extrabold text-blue-400 cursor-pointer select-none">
+              Gen 2
+            </summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2.5">
+              <div class="bg-obsidian border border-blue-500/30 rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="text-[11px] font-bold text-blue-400">Sire (الأب)</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input id="anc_gen2_sire_year" type="text" placeholder="Origin/Year (EG 21)" class="bg-charcoal border border-zinc-700 rounded-lg px-2 py-1 text-xs text-white outline-none" />
+                  <input id="anc_gen2_sire_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded-lg px-2 py-1 text-xs text-white outline-none" />
+                </div>
+                <textarea id="anc_gen2_sire" rows="2" placeholder="Sire details..." class="bg-charcoal border border-zinc-700 rounded-lg px-2 py-1 text-xs text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-red-700/40 rounded-xl p-2.5 flex flex-col gap-2">
+                <div class="text-[11px] font-bold text-red-500">Dam (الأم)</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input id="anc_gen2_dam_year" type="text" placeholder="Origin/Year (NL 22)" class="bg-charcoal border border-zinc-700 rounded-lg px-2 py-1 text-xs text-white outline-none" />
+                  <input id="anc_gen2_dam_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded-lg px-2 py-1 text-xs text-white outline-none" />
+                </div>
+                <textarea id="anc_gen2_dam" rows="2" placeholder="Dam details..." class="bg-charcoal border border-zinc-700 rounded-lg px-2 py-1 text-xs text-white outline-none"></textarea>
+              </div>
+            </div>
+          </details>
+
+          <!-- Gen 3 -->
+          <details class="bg-charcoal border border-zinc-700/80 rounded-xl p-2.5">
+            <summary class="text-xs font-extrabold text-blue-300 cursor-pointer select-none">
+              Gen 3
+            </summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5">
+              <div class="bg-obsidian border border-zinc-700 rounded-xl p-2 flex flex-col gap-1.5">
+                <div class="text-[10px] font-bold text-blue-300">أبو الأب (Sire's Sire)</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen3_ss_year" type="text" placeholder="Origin/Year" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen3_ss_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen3_ss" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-700 rounded-xl p-2 flex flex-col gap-1.5">
+                <div class="text-[10px] font-bold text-red-400">أم الأب (Sire's Dam)</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen3_sd_year" type="text" placeholder="Origin/Year" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen3_sd_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen3_sd" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-700 rounded-xl p-2 flex flex-col gap-1.5">
+                <div class="text-[10px] font-bold text-blue-300">أبو الأم (Dam's Sire)</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen3_ds_year" type="text" placeholder="Origin/Year" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen3_ds_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen3_ds" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-700 rounded-xl p-2 flex flex-col gap-1.5">
+                <div class="text-[10px] font-bold text-red-400">أم الأم (Dam's Dam)</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen3_dd_year" type="text" placeholder="Origin/Year" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen3_dd_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen3_dd" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-2 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+            </div>
+          </details>
+
+          <!-- Gen 4 -->
+          <details class="bg-charcoal border border-zinc-700/80 rounded-xl p-2.5">
+            <summary class="text-xs font-extrabold text-blue-300 cursor-pointer select-none">
+              Gen 4
+            </summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2.5">
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-blue-300 font-bold">أبو (أبو الأب) • Gen 4 #1</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_1_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_1_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_1" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-red-400 font-bold">أم (أبو الأب) • Gen 4 #2</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_2_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_2_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_2" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-blue-300 font-bold">أبو (أم الأب) • Gen 4 #3</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_3_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_3_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_3" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-red-400 font-bold">أم (أم الأب) • Gen 4 #4</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_4_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_4_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_4" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-blue-300 font-bold">أبو (أبو الأم) • Gen 4 #5</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_5_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_5_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_5" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-red-400 font-bold">أم (أبو الأم) • Gen 4 #6</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_6_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_6_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_6" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-blue-300 font-bold">أبو (أم الأم) • Gen 4 #7</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_7_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_7_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_7" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+
+              <div class="bg-obsidian border border-zinc-800 rounded-lg p-2 flex flex-col gap-1">
+                <div class="text-[10px] text-red-400 font-bold">أم (أم الأم) • Gen 4 #8</div>
+                <div class="grid grid-cols-2 gap-1">
+                  <input id="anc_gen4_8_year" type="text" placeholder="Year" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                  <input id="anc_gen4_8_ring" type="text" placeholder="Ring #" class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none" />
+                </div>
+                <textarea id="anc_gen4_8" rows="2" placeholder="Details..." class="bg-charcoal border border-zinc-700 rounded px-1.5 py-1 text-[11px] text-white outline-none"></textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBirdModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-sm cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-extrabold cursor-pointer">Save Bird</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD PAIR MODAL ==================== -->
+  <div id="pairModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/70 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="pairModalTitle" class="text-base font-bold text-red-500">Add Breeding Pair</h3>
+        <button type="button" onclick="closePairModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handlePairSubmit(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="editingPairId" />
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Origin</label>
+            <input id="pairOrigin" type="text" placeholder="EG / NL" class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white uppercase outline-none focus:border-red-700" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Year</label>
+            <input id="pairYear" type="text" placeholder="24 / 27" class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-300 mb-1">Ring #</label>
+            <input id="pairRing" type="text" required placeholder="105" class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Gender (Optional)</label>
+          <select id="pairGender" class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700">
+            <option value="">Not specified</option>
+            <option value="male">Cock (♂)</option>
+            <option value="female">Hen (♀)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-blue-400 mb-1">Sire</label>
+          <input type="hidden" id="pairCock" required />
+          <div class="relative">
+            <button type="button" id="pairCockPickerBtn" onclick="toggleParentPickerMenu('cock')" class="w-full bg-obsidian border border-blue-500/35 hover:border-blue-400 rounded-xl px-3 py-2 text-left text-white outline-none flex items-center justify-between gap-2 cursor-pointer">
+              <div id="pairCockPickerDisplay" class="flex flex-col gap-0.5 min-w-0">
+                <span class="text-sm text-zinc-400">Select Sire...</span>
+              </div>
+              <span class="text-zinc-400 text-xs shrink-0">▼</span>
+            </button>
+            <div id="pairCockPickerMenu" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-obsidian border border-blue-500/45 rounded-xl p-2 max-h-56 overflow-y-auto flex flex-col gap-2.5 shadow-2xl"></div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-red-500 mb-1">Dam</label>
+          <input type="hidden" id="pairHen" required />
+          <div class="relative">
+            <button type="button" id="pairHenPickerBtn" onclick="toggleParentPickerMenu('hen')" class="w-full bg-obsidian border border-blue-500/35 hover:border-red-500 rounded-xl px-3 py-2 text-left text-white outline-none flex items-center justify-between gap-2 cursor-pointer">
+              <div id="pairHenPickerDisplay" class="flex flex-col gap-0.5 min-w-0">
+                <span class="text-sm text-zinc-400">Select Dam...</span>
+              </div>
+              <span class="text-zinc-400 text-xs shrink-0">▼</span>
+            </button>
+            <div id="pairHenPickerMenu" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-obsidian border border-red-700/50 rounded-xl p-2 max-h-56 overflow-y-auto flex flex-col gap-2.5 shadow-2xl"></div>
+          </div>
+        </div>
+        <textarea id="pairNotes" rows="2" placeholder="Eggs / Chicks / Notes..." class="bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closePairModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-sm cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white text-sm font-bold hover:bg-red-800 cursor-pointer">Save Pair</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT TREATMENT MODAL ==================== -->
+  <div id="treatmentModal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-charcoal border border-red-700/70 rounded-2xl p-5 flex flex-col gap-3 shadow-2xl" dir="rtl">
+      <div class="flex items-center justify-between">
+        <h3 id="treatmentModalTitle" class="text-base font-bold text-red-500">إضافة / تعديل علاج</h3>
+        <button type="button" onclick="closeTreatmentModal()" class="text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleTreatmentSubmit(event)" class="flex flex-col gap-3">
+        <input type="hidden" id="treatmentEditId" />
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">اسم العلاج</label>
+          <input id="treatmentName" type="text" required placeholder="مثال: مضاد كوكسيديا / فيتامينات" class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">الجرعة</label>
+          <input id="treatmentDosage" type="text" required placeholder="مثال: 2 مل على لتر الماء" class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">طريقة الاستعمال</label>
+          <textarea id="treatmentUsage" rows="3" required placeholder="اشرح طريقة ومدة الاستعمال..." class="w-full bg-obsidian border border-blue-500/35 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-red-700"></textarea>
+        </div>
+        <div class="flex justify-start gap-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white text-sm font-bold hover:bg-red-800 cursor-pointer">حفظ</button>
+          <button type="button" onclick="closeTreatmentModal()" class="px-4 py-2 rounded-xl bg-surface text-zinc-300 text-sm cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== PEDIGREE IMAGE MODAL ==================== -->
+  <div id="pedigreeImageViewerModal" class="fixed inset-0 z-50 hidden bg-black/90 overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto flex flex-col gap-3">
+      <div class="bg-charcoal border border-zinc-600 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
+        <div id="pedigreeImageModalTitle" class="text-sm font-bold text-white">Pedigree</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="downloadPedigreeImageLink" download="LOFT-MAHMOUD-AWAD-Pedigree.png" class="px-3.5 py-1.5 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-zinc-200 cursor-pointer">
+            Download Image
+          </a>
+          <button type="button" onclick="printPedigreeImageModal()" class="px-3.5 py-1.5 rounded-xl bg-surface border border-zinc-500 text-white text-xs font-bold hover:border-white cursor-pointer">
+            Print / PDF
+          </button>
+          <button type="button" onclick="closePedigreeImageModal()" class="px-3.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-600 text-zinc-200 text-xs font-bold cursor-pointer">
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-2 sm:p-3 shadow-2xl">
+        <img id="pedigreeGeneratedImageEl" alt="Pedigree Tree Image" class="w-full h-auto block rounded" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'loft_mahmoud_awad_clean_v5';
+
+    const WEEKLY_DAYS = [
+      { key: 'saturday', label: 'السبت' },
+      { key: 'sunday', label: 'الأحد' },
+      { key: 'monday', label: 'الإثنين' },
+      { key: 'tuesday', label: 'الثلاثاء' },
+      { key: 'wednesday', label: 'الأربعاء' },
+      { key: 'thursday', label: 'الخميس' },
+      { key: 'friday', label: 'الجمعة' }
+    ];
+
+    const DEFAULT_STATE = {
+      stock: [
+        {
+          id: 'bird_1',
+          bredBy: 'Mahmoud Awad - زيركون',
+          origin: 'EG',
+          year: '24',
+          ring: '101',
+          gender: 'male',
+          color: 'Blue Bar',
+          details: '1st Ace Pigeon Middle Distance\nTop breeder cock from Zircon bloodline.',
+          notes: 'Top breeder cock',
+          ancestors: {
+            gen2_sire_year: 'EG 21',
+            gen2_sire_ring: '88412',
+            gen2_sire: 'Son of Olympic Hurricane\n3x 1st Prize Winner (150 - 350 km)\nDirect Jansen / Van Loon line.',
+            gen2_dam_year: 'NL 22',
+            gen2_dam_ring: '1904521',
+            gen2_dam: 'Daughter Golden Lady\nSuper breeding hen, mother of 4 club winners.',
+            gen3_ss_year: 'BE 18',
+            gen3_ss_ring: '6041120',
+            gen3_ss: 'Olympic Hurricane\n1st Nat. Ace Pigeon Sprint',
+            gen3_sd_year: 'BE 19',
+            gen3_sd_ring: '6112894',
+            gen3_sd: 'Blue Diamond\nDirect Leo Heremans',
+            gen3_ds_year: 'NL 19',
+            gen3_ds_ring: '1402288',
+            gen3_ds: 'De Kannibaal Jr.\nTop Dirk Van Dyck breeder',
+            gen3_dd_year: 'NL 20',
+            gen3_dd_ring: '1755309',
+            gen3_dd: 'Golden Lady\n2nd NPO 12,400 birds',
+            gen4_1_year: 'BE 15',
+            gen4_1_ring: '6012440',
+            gen4_1: 'Bolt Original Line',
+            gen4_2_year: 'BE 16',
+            gen4_2_ring: '6189002',
+            gen4_2: 'Sister Olympiade 003',
+            gen4_3_year: 'BE 16',
+            gen4_3_ring: '6200411',
+            gen4_3: 'Kittel Bloodline',
+            gen4_4_year: 'BE 17',
+            gen4_4_ring: '6099812',
+            gen4_4: 'Greipel Hen',
+            gen4_5_year: 'BE 15',
+            gen4_5_ring: '6055190',
+            gen4_5: 'Kannibaal 51',
+            gen4_6_year: 'NL 16',
+            gen4_6_ring: '1320984',
+            gen4_6: 'Rambo Daughter',
+            gen4_7_year: 'NL 17',
+            gen4_7_ring: '1540219',
+            gen4_7: 'Harry Line Cock',
+            gen4_8_year: 'NL 18',
+            gen4_8_ring: '1622871',
+            gen4_8: 'Super Champ Hen'
+          }
+        },
+        {
+          id: 'bird_2',
+          bredBy: 'Mahmoud Awad - زيركون',
+          origin: 'EG',
+          year: '25',
+          ring: '204',
+          gender: 'female',
+          color: 'Blue Checker',
+          details: 'Consistent racing & stock hen with clean 4-generation pedigree.',
+          notes: 'Breeding hen',
+          ancestors: {
+            gen2_sire_year: 'BE 21',
+            gen2_sire_ring: '4129088',
+            gen2_sire: 'Zircon King\n2nd Provincial 420 km\nGaby Vandenabeele Rudy line.',
+            gen2_dam_year: 'EG 22',
+            gen2_dam_ring: '55109',
+            gen2_dam: 'Queen of Tanta\n1st Club Aswan 650 km',
+            gen3_ss_year: 'BE 17',
+            gen3_ss_ring: '3011455',
+            gen3_ss: 'Son Rudy\nDirect Vandenabeele',
+            gen3_sd_year: 'BE 18',
+            gen3_sd_ring: '3098712',
+            gen3_sd: 'Bliksem Beauty\nFoundation Hen',
+            gen3_ds_year: 'EG 19',
+            gen3_ds_ring: '33120',
+            gen3_ds: 'Al-Basha\n3x Top 5 Long Distance',
+            gen3_dd_year: 'EG 20',
+            gen3_dd_ring: '41908',
+            gen3_dd: 'Princess Nile\nFastest velocity 2021',
+            gen4_1_year: 'BE 12',
+            gen4_1_ring: '3008911',
+            gen4_1: 'Rudy Original',
+            gen4_2_year: 'BE 14',
+            gen4_2_ring: '3044120',
+            gen4_2: 'Kyara Hen',
+            gen4_3_year: 'BE 13',
+            gen4_3_ring: '3077512',
+            gen4_3: 'New Bliksem',
+            gen4_4_year: 'BE 15',
+            gen4_4_ring: '3100294',
+            gen4_4: 'Lieske',
+            gen4_5_year: 'NL 16',
+            gen4_5_ring: '1190442',
+            gen4_5: 'Koopman Champion',
+            gen4_6_year: 'EG 17',
+            gen4_6_ring: '19840',
+            gen4_6: 'Delta Star',
+            gen4_7_year: 'BE 17',
+            gen4_7_ring: '2044918',
+            gen4_7: 'Aelbrecht Marseille',
+            gen4_8_year: 'EG 18',
+            gen4_8_ring: '27651',
+            gen4_8: 'Zircon Lady'
+          }
+        },
+        {
+          id: 'bird_3',
+          bredBy: 'Mahmoud Awad - زيركون',
+          origin: 'NL',
+          year: '24',
+          ring: '309',
+          gender: 'male',
+          color: 'Mealy',
+          details: 'Long distance bloodline. Tested up to 550 km.',
+          notes: '',
+          ancestors: {
+            gen2_sire_year: 'NL 20',
+            gen2_sire_ring: '1844210',
+            gen2_sire: 'Red Baron\n4th Nat. Barcelona sector',
+            gen2_dam_year: 'NL 21',
+            gen2_dam_ring: '1922044',
+            gen2_dam: 'Silver Whisper\nInbred Jan Aarden',
+            gen3_ss_year: 'NL 16',
+            gen3_ss_ring: '1411902',
+            gen3_ss: 'De Rode Marathon',
+            gen3_sd_year: 'NL 17',
+            gen3_sd_ring: '1522810',
+            gen3_sd: 'Aarden Jewel',
+            gen3_ds_year: 'NL 18',
+            gen3_ds_ring: '1699031',
+            gen3_ds: 'Zwart Goud Son',
+            gen3_dd_year: 'NL 19',
+            gen3_dd_ring: '1733409',
+            gen3_dd: 'Marseille Queen',
+            gen4_1_year: 'NL 13',
+            gen4_1_ring: '1102938',
+            gen4_1: 'Dolle Line',
+            gen4_2_year: 'NL 14',
+            gen4_2_ring: '1209481',
+            gen4_2: 'Vlekje Hen',
+            gen4_3_year: 'NL 14',
+            gen4_3_ring: '1288310',
+            gen4_3: 'Paarsborst',
+            gen4_4_year: 'NL 15',
+            gen4_4_ring: '1344920',
+            gen4_4: 'Donkere 88',
+            gen4_5_year: 'NL 14',
+            gen4_5_ring: '1299401',
+            gen4_5: 'Zwart Goud',
+            gen4_6_year: 'NL 15',
+            gen4_6_ring: '1388201',
+            gen4_6: 'Orion Hen',
+            gen4_7_year: 'NL 15',
+            gen4_7_ring: '1399044',
+            gen4_7: 'Perpignan Cock',
+            gen4_8_year: 'NL 16',
+            gen4_8_ring: '1477210',
+            gen4_8: 'Dax Star'
+          }
+        },
+        {
+          id: 'bird_4',
+          bredBy: 'Mahmoud Awad - زيركون',
+          origin: 'EG',
+          year: '26',
+          ring: '412',
+          gender: 'female',
+          color: 'Dark Checker',
+          details: 'Fast recovery after races. Young talent 2026.',
+          notes: '',
+          ancestors: {
+            gen2_sire_year: 'EG 24',
+            gen2_sire_ring: '101',
+            gen2_sire: 'Son of Olympic Hurricane\n1st Ace Pigeon Middle Distance',
+            gen2_dam_year: 'EG 25',
+            gen2_dam_ring: '204',
+            gen2_dam: 'Daughter Zircon King & Queen of Tanta',
+            gen3_ss_year: 'EG 21',
+            gen3_ss_ring: '88412',
+            gen3_ss: 'Father of 101',
+            gen3_sd_year: 'NL 22',
+            gen3_sd_ring: '1904521',
+            gen3_sd: 'Mother of 101',
+            gen3_ds_year: 'BE 21',
+            gen3_ds_ring: '4129088',
+            gen3_ds: 'Zircon King',
+            gen3_dd_year: 'EG 22',
+            gen3_dd_ring: '55109',
+            gen3_dd: 'Queen of Tanta',
+            gen4_1_year: 'BE 18',
+            gen4_1_ring: '6041120',
+            gen4_1: 'Olympic Hurricane',
+            gen4_2_year: 'BE 19',
+            gen4_2_ring: '6112894',
+            gen4_2: 'Blue Diamond',
+            gen4_3_year: 'NL 19',
+            gen4_3_ring: '1402288',
+            gen4_3: 'De Kannibaal Jr.',
+            gen4_4_year: 'NL 20',
+            gen4_4_ring: '1755309',
+            gen4_4: 'Golden Lady',
+            gen4_5_year: 'BE 17',
+            gen4_5_ring: '3011455',
+            gen4_5: 'Son Rudy',
+            gen4_6_year: 'BE 18',
+            gen4_6_ring: '3098712',
+            gen4_6: 'Bliksem Beauty',
+            gen4_7_year: 'EG 19',
+            gen4_7_ring: '33120',
+            gen4_7: 'Al-Basha',
+            gen4_8_year: 'EG 20',
+            gen4_8_ring: '41908',
+            gen4_8: 'Princess Nile'
+          }
+        }
+      ],
+      breeding: [
+        {
+          id: 'pair_1',
+          origin: 'EG',
+          year: '26',
+          ring: 'P-01',
+          cockId: 'bird_1',
+          henId: 'bird_2',
+          date: '2026-02-15',
+          notes: '2 eggs fertile'
+        }
+      ],
+      feedMixes: [
+        {
+          id: 'feed_1',
+          name: 'خلطة السباق الأساسية',
+          items: [
+            { weight: '4 كجم', grain: 'ذرة صفراء صغيرة' },
+            { weight: '2 كجم', grain: 'بسلة خضراء' },
+            { weight: '2 كجم', grain: 'قمح / شعير مقشور' },
+            { weight: '1 كجم', grain: 'دوار شمس مقشر' }
+          ]
+        }
+      ],
+      treatments: [
+        {
+          id: 'treat_1',
+          name: 'مضاد كنكر (ترايكوموناس)',
+          dosage: 'حسب النشرة (3 إلى 5 أيام)',
+          usage: 'يذاب في مياه الشرب النظيفة صباحاً مع تغيير الماء يومياً.'
+        },
+        {
+          id: 'treat_2',
+          name: 'فيتامينات وأحماض أمينية',
+          dosage: '1 إلى 2 مل لكل لتر ماء',
+          usage: 'يقدم بعد السباقات أو فترات القلش لدعم الاستشفاء والريش.'
+        }
+      ],
+      races: [],
+      scheduleWeeks: [
+        {
+          id: 'week_1',
+          title: 'الأسبوع الأول',
+          days: {
+            saturday: '',
+            sunday: '',
+            monday: '',
+            tuesday: '',
+            wednesday: '',
+            thursday: '',
+            friday: ''
+          }
+        },
+        {
+          id: 'week_2',
+          title: 'الأسبوع الثاني',
+          days: {
+            saturday: '',
+            sunday: '',
+            monday: '',
+            tuesday: '',
+            wednesday: '',
+            thursday: '',
+            friday: ''
+          }
+        }
+      ],
+      raceCustomFiles: [
+        {
+          id: 'file_reception',
+          title: 'الاستقبال',
+          slots: [
+            { id: 'slot_1', title: 'الخانة الأولى', content: '' },
+            { id: 'slot_2', title: 'الخانة الثانية', content: '' },
+            { id: 'slot_3', title: 'الخانة الثالثة', content: '' }
+          ]
+        }
+      ]
+    };
+
+    function normalizeScheduleWeeks(parsed) {
+      if (Array.isArray(parsed.scheduleWeeks) && parsed.scheduleWeeks.length > 0) {
+        return parsed.scheduleWeeks.map((w, idx) => ({
+          id: w.id || ('week_' + (idx + 1)),
+          title: w.title || (idx === 0 ? 'الأسبوع الأول' : idx === 1 ? 'الأسبوع الثاني' : `الأسبوع ${idx + 1}`),
+          days: {
+            saturday: (w.days && w.days.saturday) || '',
+            sunday: (w.days && w.days.sunday) || '',
+            monday: (w.days && w.days.monday) || '',
+            tuesday: (w.days && w.days.tuesday) || '',
+            wednesday: (w.days && w.days.wednesday) || '',
+            thursday: (w.days && w.days.thursday) || '',
+            friday: (w.days && w.days.friday) || ''
+          }
+        }));
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE.scheduleWeeks));
+    }
+
+    function normalizeRaceCustomFiles(parsed) {
+      if (Array.isArray(parsed.raceCustomFiles) && parsed.raceCustomFiles.length > 0) {
+        return parsed.raceCustomFiles.map((f, idx) => ({
+          id: f.id || ('file_' + (idx + 1)),
+          title: f.title || `ملف ${idx + 1}`,
+          slots: Array.isArray(f.slots)
+            ? f.slots.map((s, sIdx) => ({
+                id: s.id || ('slot_' + (sIdx + 1)),
+                title: s.title || `الخانة ${sIdx + 1}`,
+                content: s.content || ''
+              }))
+            : []
+        }));
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE.raceCustomFiles));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            stock: Array.isArray(parsed.stock) ? parsed.stock : DEFAULT_STATE.stock,
+            breeding: Array.isArray(parsed.breeding) ? parsed.breeding : DEFAULT_STATE.breeding,
+            feedMixes: Array.isArray(parsed.feedMixes) ? parsed.feedMixes : DEFAULT_STATE.feedMixes,
+            treatments: Array.isArray(parsed.treatments) ? parsed.treatments : DEFAULT_STATE.treatments,
+            races: Array.isArray(parsed.races) ? parsed.races : [],
+            scheduleWeeks: normalizeScheduleWeeks(parsed),
+            raceCustomFiles: normalizeRaceCustomFiles(parsed)
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let appState = loadState();
+    let currentStockGender = 'male';
+    let currentDetailBirdId = null;
+
+    function saveState(promptBackup = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateBadges();
+      if (promptBackup) {
+        openAutoBackupPromptModal();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    // ==================== DELETE CONFIRMATION ====================
+    let pendingDeleteCallback = null;
+
+    function openDeleteConfirmModal(callback) {
+      pendingDeleteCallback = callback;
+      const modal = document.getElementById('deleteConfirmModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDeleteConfirmModal() {
+      pendingDeleteCallback = null;
+      const modal = document.getElementById('deleteConfirmModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    document.getElementById('confirmDeleteYesBtn').addEventListener('click', () => {
+      const cb = pendingDeleteCallback;
+      closeDeleteConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    // ==================== BACKUP PROMPT ====================
+    function openAutoBackupPromptModal() {
+      const modal = document.getElementById('autoBackupPromptModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAutoBackupPromptModal() {
+      const modal = document.getElementById('autoBackupPromptModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function triggerExportOnlyFromPrompt() {
+      closeAutoBackupPromptModal();
+      exportBackupJSON();
+    }
+
+    function triggerExportAndOpenDrive() {
+      closeAutoBackupPromptModal();
+      exportBackupJSON();
+      window.open('https://drive.google.com', '_blank', 'noopener');
+    }
+
+    function exportBackupJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `LOFT-MAHMOUD-AWAD-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported');
+      } catch (e) {
+        showToast('Export failed');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(String(e.target.result || '{}'));
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+          appState = {
+            stock: Array.isArray(parsed.stock) ? parsed.stock : appState.stock,
+            breeding: Array.isArray(parsed.breeding) ? parsed.breeding : appState.breeding,
+            feedMixes: Array.isArray(parsed.feedMixes) ? parsed.feedMixes : appState.feedMixes,
+            treatments: Array.isArray(parsed.treatments) ? parsed.treatments : appState.treatments,
+            races: Array.isArray(parsed.races) ? parsed.races : [],
+            scheduleWeeks: normalizeScheduleWeeks(parsed),
+            raceCustomFiles: normalizeRaceCustomFiles(parsed)
+          };
+          saveState(false);
+          showToast('Backup imported');
+          updateBadges();
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==================== RING FORMATTING ====================
+    function formatBirdRingPlain(bird) {
+      if (!bird) return '';
+      const prefix = [bird.origin, bird.year].filter(Boolean).join(' ').trim();
+      return [prefix, bird.ring].filter(Boolean).join('-');
+    }
+
+    function formatBirdRingColored(bird) {
+      if (!bird) return '';
+      const prefix = [bird.origin, bird.year].filter(Boolean).join(' ').trim();
+      const prefixColorClass = bird.gender === 'female' ? 'text-red-500' : 'text-blue-400';
+      if (!prefix) {
+        return `<span class="text-white">${escapeHtml(bird.ring)}</span>`;
+      }
+      return `<span class="${prefixColorClass}">${escapeHtml(prefix)}</span><span class="text-white">-${escapeHtml(bird.ring)}</span>`;
+    }
+
+    function formatRedPrefixRing(origin, year, ring) {
+      const prefix = [origin, year].filter(Boolean).join(' ').trim();
+      const ringVal = (ring || '').trim();
+      if (!prefix && !ringVal) return '<span class="text-white">N/A</span>';
+      if (!prefix) {
+        return `<span class="text-white">${escapeHtml(ringVal)}</span>`;
+      }
+      return `<span class="text-red-500">${escapeHtml(prefix)}</span><span class="text-white">${ringVal ? '-' + escapeHtml(ringVal) : ''}</span>`;
+    }
+
+    // ==================== NAVIGATION & BADGES ====================
+    function openView(viewId) {
+      const views = [
+        'homeView',
+        'stockHomeView',
+        'stockListView',
+        'birdDetailView',
+        'breedingView',
+        'feedView',
+        'treatmentsView',
+        'raceScheduleView'
+      ];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          el.classList.remove('section-page-flip');
+          void el.offsetWidth;
+          el.classList.add('section-page-flip');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewId === 'stockHomeView') updateBadges();
+      if (viewId === 'stockListView') renderStockList();
+      if (viewId === 'breedingView') renderBreedingList();
+      if (viewId === 'feedView') renderFeedMixes();
+      if (viewId === 'treatmentsView') renderTreatments();
+      if (viewId === 'raceScheduleView') {
+        activeRaceFileId = null;
+        openScheduleWeekId = null;
+        openWeeklyDayKey = null;
+        renderRaceSchedule();
+      }
+    }
+
+    function updateBadges() {
+      const cocksCount = appState.stock.filter(b => b.gender === 'male').length;
+      const hensCount = appState.stock.filter(b => b.gender === 'female').length;
+      const cocksEl = document.getElementById('cocksBadge');
+      const hensEl = document.getElementById('hensBadge');
+      if (cocksEl) cocksEl.textContent = String(cocksCount);
+      if (hensEl) hensEl.textContent = String(hensCount);
+    }
+
+    // ==================== STOCK ====================
+    function openStockCategoryPage(gender) {
+      currentStockGender = gender || 'male';
+      const searchEl = document.getElementById('stockSearchInput');
+      if (searchEl) searchEl.value = '';
+      openView('stockListView');
+    }
+
+    function renderStockList() {
+      const container = document.getElementById('stockListContainer');
+      if (!container) return;
+      const query = (document.getElementById('stockSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = appState.stock.filter(bird => {
+        if (bird.gender !== currentStockGender) return false;
+        if (!query) return true;
+        const hay = [bird.origin, bird.year, bird.ring, bird.bredBy, bird.color, bird.details]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-charcoal border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400">No birds found.</div>`;
+        return;
+      }
+
+      const cardClass = currentStockGender === 'female' ? 'hen-item-card' : 'cock-item-card';
+      container.innerHTML = filtered.map(bird => {
+        const ringHtml = formatBirdRingColored(bird);
+        return `
+          <div onclick="openBirdDetail('${escapeHtml(bird.id)}')" class="${cardClass} rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="text-base font-extrabold tracking-wide truncate">${ringHtml}</div>
+              <div class="text-xs text-zinc-300 truncate">${escapeHtml(bird.bredBy || '')}${bird.color ? ' • ' + escapeHtml(bird.color) : ''}</div>
+            </div>
+            <span class="text-zinc-400 text-sm font-bold shrink-0">→</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBirdDetail(birdId) {
+      const bird = appState.stock.find(b => b.id === birdId);
+      if (!bird) return;
+      currentDetailBirdId = bird.id;
+
+      const pedBtn = document.getElementById('detailPedigreeBtn');
+      const editBtn = document.getElementById('editBirdBtn');
+      const delBtn = document.getElementById('deleteBirdBtn');
+      if (pedBtn) pedBtn.onclick = () => generateAndOpenPedigreeImage(bird.id);
+      if (editBtn) editBtn.onclick = () => openEditBirdModal(bird.id);
+      if (delBtn) delBtn.onclick = () => deleteBird(bird.id);
+
+      const container = document.getElementById('birdDetailContent');
+      if (container) {
+        const anc = bird.ancestors || {};
+        container.innerHTML = `
+          <div class="bg-charcoal border border-white/15 rounded-2xl p-4 flex flex-col gap-2.5 shadow-xl">
+            <div class="text-xl font-extrabold tracking-wide">${formatBirdRingColored(bird)}</div>
+            <div class="text-xs text-zinc-300 flex flex-wrap gap-3">
+              ${bird.bredBy ? `<span>Bred By: <strong class="text-white">${escapeHtml(bird.bredBy)}</strong></span>` : ''}
+              ${bird.color ? `<span>Color: <strong class="text-white">${escapeHtml(bird.color)}</strong></span>` : ''}
+            </div>
+            ${bird.details ? `<div class="text-xs sm:text-sm text-zinc-200 whitespace-pre-line bg-obsidian/80 border border-zinc-800 rounded-xl p-3 mt-1">${escapeHtml(bird.details)}</div>` : ''}
+          </div>
+
+          <div class="bg-charcoal border border-red-700/35 rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+            <div class="text-xs font-extrabold text-red-500 uppercase tracking-wider">Parents (Gen 2)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-obsidian border border-blue-500/30 rounded-xl p-3 flex flex-col gap-1">
+                <div class="font-bold text-blue-400">Sire</div>
+                <div class="font-extrabold text-white">${escapeHtml([anc.gen2_sire_year, anc.gen2_sire_ring].filter(Boolean).join(' - ') || 'N/A')}</div>
+                <div class="text-zinc-300 whitespace-pre-line">${escapeHtml(anc.gen2_sire || '')}</div>
+              </div>
+              <div class="bg-obsidian border border-red-700/40 rounded-xl p-3 flex flex-col gap-1">
+                <div class="font-bold text-red-500">Dam</div>
+                <div class="font-extrabold text-white">${escapeHtml([anc.gen2_dam_year, anc.gen2_dam_ring].filter(Boolean).join(' - ') || 'N/A')}</div>
+                <div class="text-zinc-300 whitespace-pre-line">${escapeHtml(anc.gen2_dam || '')}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-charcoal border border-blue-500/30 rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+            <div class="text-xs font-extrabold text-blue-400 uppercase tracking-wider">Grandparents (Gen 3)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-obsidian border border-blue-500/25 rounded-xl p-3 flex flex-col gap-1">
+                <div class="font-bold text-blue-300">Sire's Sire (جد الأب)</div>
+                <div class="font-extrabold text-white">${escapeHtml([anc.gen3_ss_year, anc.gen3_ss_ring].filter(Boolean).join(' - ') || 'N/A')}</div>
+                <div class="text-zinc-300 whitespace-pre-line">${escapeHtml(anc.gen3_ss || '')}</div>
+              </div>
+              <div class="bg-obsidian border border-red-700/35 rounded-xl p-3 flex flex-col gap-1">
+                <div class="font-bold text-red-400">Sire's Dam (جدة الأب)</div>
+                <div class="font-extrabold text-white">${escapeHtml([anc.gen3_sd_year, anc.gen3_sd_ring].filter(Boolean).join(' - ') || 'N/A')}</div>
+                <div class="text-zinc-300 whitespace-pre-line">${escapeHtml(anc.gen3_sd || '')}</div>
+              </div>
+              <div class="bg-obsidian border border-blue-500/25 rounded-xl p-3 flex flex-col gap-1">
+                <div class="font-bold text-blue-300">Dam's Sire (جد الأم)</div>
+                <div class="font-extrabold text-white">${escapeHtml([anc.gen3_ds_year, anc.gen3_ds_ring].filter(Boolean).join(' - ') || 'N/A')}</div>
+                <div class="text-zinc-300 whitespace-pre-line">${escapeHtml(anc.gen3_ds || '')}</div>
+              </div>
+              <div class="bg-obsidian border border-red-700/35 rounded-xl p-3 flex flex-col gap-1">
+                <div class="font-bold text-red-400">Dam's Dam (جدة الأم)</div>
+                <div class="font-extrabold text-white">${escapeHtml([anc.gen3_dd_year, anc.gen3_dd_ring].filter(Boolean).join(' - ') || 'N/A')}</div>
+                <div class="text-zinc-300 whitespace-pre-line">${escapeHtml(anc.gen3_dd || '')}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-charcoal border border-zinc-700/80 rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+            <div class="text-xs font-extrabold text-zinc-200 uppercase tracking-wider">Great-Grandparents (Gen 4)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              ${[1, 2, 3, 4, 5, 6, 7, 8].map(num => {
+                const key = `gen4_${num}`;
+                const ringText = [anc[`${key}_year`], anc[`${key}_ring`]].filter(Boolean).join(' - ') || 'N/A';
+                const detailText = anc[key] || '';
+                const borderClass = num % 2 === 1 ? 'border-blue-500/25' : 'border-red-700/35';
+                const labelClass = num % 2 === 1 ? 'text-blue-300' : 'text-red-400';
+                return `
+                  <div class="bg-obsidian border ${borderClass} rounded-xl p-3 flex flex-col gap-1">
+                    <div class="font-bold ${labelClass}">Gen 4 #${num}</div>
+                    <div class="font-extrabold text-white">${escapeHtml(ringText)}</div>
+                    ${detailText ? `<div class="text-zinc-300 whitespace-pre-line">${escapeHtml(detailText)}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      openView('birdDetailView');
+    }
+
+    function deleteBird(birdId) {
+      openDeleteConfirmModal(() => {
+        appState.stock = appState.stock.filter(b => b.id !== birdId);
+        saveState(true);
+        showToast('Bird deleted');
+        openStockCategoryPage(currentStockGender);
+      });
+    }
+
+    const ANCESTOR_KEYS = [
+      'gen2_sire', 'gen2_dam',
+      'gen3_ss', 'gen3_sd', 'gen3_ds', 'gen3_dd',
+      'gen4_1', 'gen4_2', 'gen4_3', 'gen4_4',
+      'gen4_5', 'gen4_6', 'gen4_7', 'gen4_8'
+    ];
+
+    function openAddBirdModal(defaultGender) {
+      document.getElementById('birdModalTitle').textContent = 'Add Bird';
+      document.getElementById('editingBirdId').value = '';
+      document.getElementById('birdForm').reset();
+      document.getElementById('birdGender').value = defaultGender || currentStockGender || 'male';
+      const importBtn = document.getElementById('runBatchOcrBtn');
+      if (importBtn) {
+        importBtn.textContent = 'Import Text';
+        importBtn.className = 'w-full py-2 px-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold cursor-pointer transition';
+      }
+      document.getElementById('birdModal').classList.remove('hidden');
+    }
+
+    function openEditBirdModal(birdId) {
+      const bird = appState.stock.find(b => b.id === birdId);
+      if (!bird) return;
+
+      document.getElementById('birdModalTitle').textContent = 'Edit Bird';
+      document.getElementById('editingBirdId').value = bird.id;
+      document.getElementById('birdBredBy').value = bird.bredBy || '';
+      document.getElementById('birdOrigin').value = bird.origin || '';
+      document.getElementById('birdYear').value = bird.year || '';
+      document.getElementById('birdRing').value = bird.ring || '';
+      document.getElementById('birdGender').value = bird.gender || 'male';
+      document.getElementById('birdColor').value = bird.color || '';
+      document.getElementById('birdDetails').value = bird.details || '';
+
+      const anc = bird.ancestors || {};
+      ANCESTOR_KEYS.forEach(k => {
+        const yEl = document.getElementById(`anc_${k}_year`);
+        const rEl = document.getElementById(`anc_${k}_ring`);
+        const tEl = document.getElementById(`anc_${k}`);
+        if (yEl) yEl.value = anc[`${k}_year`] || '';
+        if (rEl) rEl.value = anc[`${k}_ring`] || '';
+        if (tEl) tEl.value = anc[k] || '';
+      });
+
+      document.getElementById('birdModal').classList.remove('hidden');
+    }
+
+    function closeBirdModal() {
+      if (isOcrFullscreen) toggleOcrFullscreen();
+      const modal = document.getElementById('birdModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleBirdFormSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingBirdId').value.trim();
+      const ancestors = {};
+      ANCESTOR_KEYS.forEach(k => {
+        ancestors[`${k}_year`] = document.getElementById(`anc_${k}_year`)?.value.trim() || '';
+        ancestors[`${k}_ring`] = document.getElementById(`anc_${k}_ring`)?.value.trim() || '';
+        ancestors[k] = document.getElementById(`anc_${k}`)?.value.trim() || '';
+      });
+
+      const birdData = {
+        id: editId || ('bird_' + Date.now()),
+        bredBy: document.getElementById('birdBredBy').value.trim(),
+        origin: document.getElementById('birdOrigin').value.trim().toUpperCase(),
+        year: document.getElementById('birdYear').value.trim(),
+        ring: document.getElementById('birdRing').value.trim(),
+        gender: document.getElementById('birdGender').value,
+        color: document.getElementById('birdColor').value.trim(),
+        details: document.getElementById('birdDetails').value.trim(),
+        notes: '',
+        ancestors
+      };
+
+      if (editId) {
+        const idx = appState.stock.findIndex(b => b.id === editId);
+        if (idx !== -1) appState.stock[idx] = birdData;
+      } else {
+        appState.stock.push(birdData);
+      }
+
+      currentStockGender = birdData.gender;
+      saveState(true);
+      closeBirdModal();
+      showToast('Bird saved');
+
+      if (!document.getElementById('birdDetailView').classList.contains('hidden')) {
+        openBirdDetail(birdData.id);
+      } else if (!document.getElementById('stockListView').classList.contains('hidden')) {
+        renderStockList();
+      } else {
+        updateBadges();
+      }
+    }
+
+    // ==================== OCR CROP WORKBENCH ====================
+    let ocrImageObj = null;
+    let ocrBoxes = [];
+    let ocrZoomFactor = 1;
+    let isOcrFullscreen = false;
+    let isDrawingOcrBox = false;
+    let ocrStartPt = null;
+    let ocrCurrPt = null;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+    let touchPanLastPt = null;
+    let singleTouchLastPt = null;
+
+    function getTouchDistance(t1, t2) {
+      const dx = t1.clientX - t2.clientX;
+      const dy = t1.clientY - t2.clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    function getTouchMidpoint(t1, t2) {
+      return {
+        x: (t1.clientX + t2.clientX) / 2,
+        y: (t1.clientY + t2.clientY) / 2
+      };
+    }
+
+    function handlePedigreePhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          ocrImageObj = img;
+          ocrBoxes = [];
+          ocrZoomFactor = 1;
+          const lbl = document.getElementById('ocrZoomLabel');
+          if (lbl) lbl.textContent = '100%';
+          const importBtn = document.getElementById('runBatchOcrBtn');
+          if (importBtn) {
+            importBtn.textContent = 'Import Text';
+            importBtn.className = 'w-full py-2 px-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold cursor-pointer transition';
+          }
+          const workbench = document.getElementById('ocrCropWorkbench');
+          if (workbench) workbench.classList.remove('hidden');
+          setupOcrCanvas();
+          setOcrZoom(1);
+          refreshOcrTargetSelectColors();
+          const statusEl = document.getElementById('ocrStatusLabel');
+          if (statusEl) statusEl.textContent = 'Draw boxes on the photo for each selected field, then tap Import Text.';
+        };
+        img.src = String(e.target.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleOcrFullscreen() {
+      const workbench = document.getElementById('ocrCropWorkbench');
+      const wrapper = document.getElementById('ocrCanvasScrollWrapper');
+      const btn = document.getElementById('toggleOcrFullscreenBtn');
+      if (!workbench) return;
+      isOcrFullscreen = !isOcrFullscreen;
+      if (isOcrFullscreen) {
+        workbench.classList.add('fixed', 'inset-0', 'z-50', 'rounded-none', 'overflow-y-auto', 'p-4');
+        if (wrapper) wrapper.classList.remove('max-h-[420px]');
+        if (btn) btn.textContent = 'Exit Full Screen';
+      } else {
+        workbench.classList.remove('fixed', 'inset-0', 'z-50', 'rounded-none', 'overflow-y-auto', 'p-4');
+        if (wrapper) wrapper.classList.add('max-h-[420px]');
+        if (btn) btn.textContent = 'Full Screen';
+      }
+      if (ocrImageObj) setOcrZoom(ocrZoomFactor || 1);
+    }
+
+    function adjustOcrZoom(delta) {
+      const next = Math.min(3.5, Math.max(0.4, Number(((ocrZoomFactor || 1) + delta).toFixed(2))));
+      setOcrZoom(next);
+    }
+
+    function resetOcrZoom() {
+      setOcrZoom(1);
+      const wrapper = document.getElementById('ocrCanvasScrollWrapper');
+      if (wrapper) {
+        wrapper.scrollLeft = 0;
+        wrapper.scrollTop = 0;
+      }
+    }
+
+    function clearAllOcrBoxes() {
+      ocrBoxes = [];
+      refreshOcrTargetSelectColors();
+      drawOcrCanvas();
+    }
+
+    function refreshOcrTargetSelectColors() {
+      const selectEl = document.getElementById('ocrTargetFieldSelect');
+      if (!selectEl) return;
+      const completedFields = new Set(ocrBoxes.map(b => b.field));
+      Array.from(selectEl.options).forEach(opt => {
+        if (opt.value === selectEl.value) {
+          opt.style.backgroundColor = '#1C1F26';
+          opt.style.color = '#FFFFFF';
+        } else if (completedFields.has(opt.value)) {
+          opt.style.backgroundColor = '#14532D';
+          opt.style.color = '#86EFAC';
+        } else {
+          opt.style.backgroundColor = '#1C1F26';
+          opt.style.color = '#E4E4E7';
+        }
+      });
+      if (completedFields.has(selectEl.value)) {
+        selectEl.classList.remove('border-blue-500/40');
+        selectEl.classList.add('border-emerald-500', 'text-emerald-300');
+      } else {
+        selectEl.classList.remove('border-emerald-500', 'text-emerald-300');
+        selectEl.classList.add('border-blue-500/40');
+      }
+    }
+
+    function setOcrZoom(newZoom, focalClientPt = null) {
+      const canvas = document.getElementById('ocrSelectionCanvas');
+      const wrapper = document.getElementById('ocrCanvasScrollWrapper');
+      if (!canvas || !ocrImageObj) return;
+      const prevZoom = ocrZoomFactor || 1;
+      const ratio = newZoom / prevZoom;
+
+      ocrBoxes = ocrBoxes.map(b => ({
+        ...b,
+        x: b.x * ratio,
+        y: b.y * ratio,
+        w: b.w * ratio,
+        h: b.h * ratio
+      }));
+
+      const rect = canvas.getBoundingClientRect();
+      const focalX = focalClientPt ? (focalClientPt.x - rect.left) : (rect.width / 2);
+      const focalY = focalClientPt ? (focalClientPt.y - rect.top) : (rect.height / 2);
+
+      ocrZoomFactor = newZoom;
+      const lbl = document.getElementById('ocrZoomLabel');
+      if (lbl) lbl.textContent = `${Math.round(ocrZoomFactor * 100)}%`;
+
+      const maxW = canvas.parentElement ? canvas.parentElement.clientWidth : 560;
+      const baseScale = Math.max(0.25, (maxW || 560) / ocrImageObj.width);
+      const effectiveScale = baseScale * ocrZoomFactor;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.style.width = `${Math.max(1, Math.round(ocrImageObj.width * effectiveScale))}px`;
+      canvas.style.height = `${Math.max(1, Math.round(ocrImageObj.height * effectiveScale))}px`;
+      canvas.width = Math.max(1, Math.round(ocrImageObj.width * effectiveScale * dpr));
+      canvas.height = Math.max(1, Math.round(ocrImageObj.height * effectiveScale * dpr));
+      drawOcrCanvas();
+
+      if (wrapper && focalClientPt) {
+        const nextRect = canvas.getBoundingClientRect();
+        const deltaX = (nextRect.width / Math.max(1, rect.width)) * focalX - focalX;
+        const deltaY = (nextRect.height / Math.max(1, rect.height)) * focalY - focalY;
+        wrapper.scrollLeft += deltaX;
+        wrapper.scrollTop += deltaY;
+      }
+    }
+
+    function getCanvasLogicalPoint(canvas, clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const cssW = rect.width || 1;
+      const cssH = rect.height || 1;
+      return {
+        x: ((clientX - rect.left) / cssW) * canvas.width,
+        y: ((clientY - rect.top) / cssH) * canvas.height
+      };
+    }
+
+    function setupOcrCanvas() {
+      const canvas = document.getElementById('ocrSelectionCanvas');
+      if (!canvas) return;
+
+      canvas.onmousedown = ev => {
+        if (!ocrImageObj) return;
+        isDrawingOcrBox = true;
+        ocrStartPt = getCanvasLogicalPoint(canvas, ev.clientX, ev.clientY);
+        ocrCurrPt = { ...ocrStartPt };
+      };
+
+      canvas.onmousemove = ev => {
+        if (!isDrawingOcrBox || !ocrStartPt) return;
+        ocrCurrPt = getCanvasLogicalPoint(canvas, ev.clientX, ev.clientY);
+        drawOcrCanvas();
+      };
+
+      canvas.onmouseup = () => {
+        if (!isDrawingOcrBox || !ocrStartPt || !ocrCurrPt) return;
+        isDrawingOcrBox = false;
+        const x = Math.min(ocrStartPt.x, ocrCurrPt.x);
+        const y = Math.min(ocrStartPt.y, ocrCurrPt.y);
+        const w = Math.abs(ocrCurrPt.x - ocrStartPt.x);
+        const h = Math.abs(ocrCurrPt.y - ocrStartPt.y);
+        ocrStartPt = null;
+        ocrCurrPt = null;
+        if (w > 8 && h > 8) {
+          const selectEl = document.getElementById('ocrTargetFieldSelect');
+          const field = selectEl ? selectEl.value : 'birdDetails';
+          const label = selectEl && selectEl.selectedOptions[0] ? selectEl.selectedOptions[0].text : field;
+          ocrBoxes = ocrBoxes.filter(b => b.field !== field);
+          ocrBoxes.push({ field, label, x, y, w, h });
+          refreshOcrTargetSelectColors();
+        }
+        drawOcrCanvas();
+      };
+
+      canvas.ontouchstart = ev => {
+        if (ev.touches.length === 2) {
+          isDrawingOcrBox = false;
+          singleTouchLastPt = null;
+          ocrStartPt = null;
+          ocrCurrPt = null;
+          pinchStartDist = getTouchDistance(ev.touches[0], ev.touches[1]);
+          pinchStartZoom = ocrZoomFactor || 1;
+          touchPanLastPt = getTouchMidpoint(ev.touches[0], ev.touches[1]);
+        } else if (ev.touches.length === 1 && ocrImageObj) {
+          // Start drawing a selection box directly at any zoom level while keeping two-finger pinch/pan active
+          singleTouchLastPt = {
+            x: ev.touches[0].clientX,
+            y: ev.touches[0].clientY
+          };
+          isDrawingOcrBox = true;
+          ocrStartPt = getCanvasLogicalPoint(canvas, ev.touches[0].clientX, ev.touches[0].clientY);
+          ocrCurrPt = { ...ocrStartPt };
+        }
+      };
+
+      canvas.ontouchmove = ev => {
+        if (ev.touches.length === 2) {
+          ev.preventDefault();
+          const wrapper = document.getElementById('ocrCanvasScrollWrapper');
+          const mid = getTouchMidpoint(ev.touches[0], ev.touches[1]);
+          const currDist = getTouchDistance(ev.touches[0], ev.touches[1]);
+          if (pinchStartDist > 0) {
+            const ratio = currDist / pinchStartDist;
+            const targetZoom = Math.min(3.5, Math.max(0.4, Number((pinchStartZoom * ratio).toFixed(2))));
+            setOcrZoom(targetZoom, mid);
+          }
+          if (touchPanLastPt && wrapper) {
+            wrapper.scrollLeft -= (mid.x - touchPanLastPt.x);
+            wrapper.scrollTop -= (mid.y - touchPanLastPt.y);
+          }
+          touchPanLastPt = mid;
+        } else if (ev.touches.length === 1 && isDrawingOcrBox && ocrStartPt) {
+          // Draw the selection rectangle smoothly while zoomed in
+          ev.preventDefault();
+          ocrCurrPt = getCanvasLogicalPoint(canvas, ev.touches[0].clientX, ev.touches[0].clientY);
+          drawOcrCanvas();
+        }
+      };
+
+      canvas.ontouchend = ev => {
+        if (ev.touches.length < 2) {
+          pinchStartDist = 0;
+          touchPanLastPt = null;
+        }
+        if (ev.touches.length === 0) {
+          singleTouchLastPt = null;
+          if (isDrawingOcrBox && ocrStartPt && ocrCurrPt) {
+            isDrawingOcrBox = false;
+            const x = Math.min(ocrStartPt.x, ocrCurrPt.x);
+            const y = Math.min(ocrStartPt.y, ocrCurrPt.y);
+            const w = Math.abs(ocrCurrPt.x - ocrStartPt.x);
+            const h = Math.abs(ocrCurrPt.y - ocrStartPt.y);
+            ocrStartPt = null;
+            ocrCurrPt = null;
+            if (w > 8 && h > 8) {
+              const selectEl = document.getElementById('ocrTargetFieldSelect');
+              const field = selectEl ? selectEl.value : 'birdDetails';
+              const label = selectEl && selectEl.selectedOptions[0] ? selectEl.selectedOptions[0].text : field;
+              ocrBoxes = ocrBoxes.filter(b => b.field !== field);
+              ocrBoxes.push({ field, label, x, y, w, h });
+              refreshOcrTargetSelectColors();
+            }
+            drawOcrCanvas();
+          }
+        }
+      };
+    }
+
+    function drawOcrCanvas() {
+      const canvas = document.getElementById('ocrSelectionCanvas');
+      if (!canvas || !ocrImageObj) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(ocrImageObj, 0, 0, canvas.width, canvas.height);
+
+      ocrBoxes.forEach(box => {
+        ctx.save();
+        ctx.strokeStyle = '#16A34A';
+        ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.12)';
+        ctx.fillRect(box.x, box.y, box.w, box.h);
+        ctx.strokeRect(box.x, box.y, box.w, box.h);
+
+        ctx.font = 'bold 12px Inter, sans-serif';
+        const textW = ctx.measureText(box.label).width + 10;
+        ctx.fillStyle = '#16A34A';
+        ctx.fillRect(box.x, Math.max(0, box.y - 20), textW, 20);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(box.label, box.x + 5, Math.max(14, box.y - 6));
+        ctx.restore();
+      });
+
+      if (isDrawingOcrBox && ocrStartPt && ocrCurrPt) {
+        const x = Math.min(ocrStartPt.x, ocrCurrPt.x);
+        const y = Math.min(ocrStartPt.y, ocrCurrPt.y);
+        const w = Math.abs(ocrCurrPt.x - ocrStartPt.x);
+        const h = Math.abs(ocrCurrPt.y - ocrStartPt.y);
+        ctx.save();
+        ctx.strokeStyle = '#DC2626';
+        ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.14)';
+        ctx.fillRect(x, y, w, h);
+        ctx.setLineDash([5, 4]);
+        ctx.strokeRect(x, y, w, h);
+        ctx.restore();
+      }
+    }
+
+    function applyExtractedTextToField(fieldKey, rawText) {
+      const cleaned = String(rawText || '').trim();
+      if (!cleaned) return;
+      if (fieldKey === 'birdDetails') {
+        const el = document.getElementById('birdDetails');
+        if (el) el.value = cleaned;
+        return;
+      }
+      const ancEl = document.getElementById(`anc_${fieldKey}`);
+      if (ancEl) {
+        ancEl.value = cleaned;
+      }
+    }
+
+    async function runBatchOcrExtraction() {
+      const canvas = document.getElementById('ocrSelectionCanvas');
+      const statusEl = document.getElementById('ocrStatusLabel');
+      const btn = document.getElementById('runBatchOcrBtn');
+      if (!canvas || !ocrImageObj || !ocrBoxes.length) {
+        if (statusEl) statusEl.textContent = 'Please draw at least one selection box first.';
+        return;
+      }
+      if (typeof Tesseract === 'undefined') {
+        if (statusEl) statusEl.textContent = 'OCR engine unavailable.';
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Importing...';
+      }
+
+      try {
+        const scaleX = ocrImageObj.width / canvas.width;
+        const scaleY = ocrImageObj.height / canvas.height;
+
+        for (let i = 0; i < ocrBoxes.length; i++) {
+          const box = ocrBoxes[i];
+          if (statusEl) statusEl.textContent = `Reading ${box.label} (${i + 1}/${ocrBoxes.length})...`;
+
+          const sx = Math.max(0, Math.round(box.x * scaleX));
+          const sy = Math.max(0, Math.round(box.y * scaleY));
+          const sw = Math.max(1, Math.min(ocrImageObj.width - sx, Math.round(box.w * scaleX)));
+          const sh = Math.max(1, Math.min(ocrImageObj.height - sy, Math.round(box.h * scaleY)));
+
+          const cropCanvas = document.createElement('canvas');
+          cropCanvas.width = sw;
+          cropCanvas.height = sh;
+          const cctx = cropCanvas.getContext('2d');
+          cctx.drawImage(ocrImageObj, sx, sy, sw, sh, 0, 0, sw, sh);
+
+          const res = await Tesseract.recognize(cropCanvas, 'eng');
+          const text = (res && res.data && res.data.text) ? res.data.text : '';
+          applyExtractedTextToField(box.field, text);
+        }
+
+        if (statusEl) statusEl.textContent = 'Text imported into selected fields.';
+        if (btn) {
+          btn.textContent = 'Done';
+          btn.className = 'w-full py-2 px-3.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer transition';
+          btn.onclick = () => {
+            if (isOcrFullscreen) toggleOcrFullscreen();
+            const workbench = document.getElementById('ocrCropWorkbench');
+            if (workbench) workbench.classList.add('hidden');
+            btn.onclick = runBatchOcrExtraction;
+          };
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Error extracting text.';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // ==================== BREEDING ====================
+    function openAddPairModal() {
+      document.getElementById('pairModalTitle').textContent = 'Add Breeding Pair';
+      document.getElementById('editingPairId').value = '';
+      document.getElementById('pairOrigin').value = '';
+      document.getElementById('pairYear').value = '';
+      document.getElementById('pairRing').value = '';
+      document.getElementById('pairGender').value = '';
+      document.getElementById('pairNotes').value = '';
+      closeAllParentPickerMenus();
+      populatePairBirdSelects();
+      document.getElementById('pairModal').classList.remove('hidden');
+    }
+
+    function openEditPairModal(pairId) {
+      const pair = appState.breeding.find(p => p.id === pairId);
+      if (!pair) return;
+      document.getElementById('pairModalTitle').textContent = 'Edit Breeding Pair';
+      document.getElementById('editingPairId').value = pair.id;
+      document.getElementById('pairOrigin').value = pair.origin || '';
+      document.getElementById('pairYear').value = pair.year || '';
+      document.getElementById('pairRing').value = pair.ring || '';
+      document.getElementById('pairGender').value = pair.gender || '';
+      document.getElementById('pairNotes').value = pair.notes || '';
+      closeAllParentPickerMenus();
+      populatePairBirdSelects(pair.cockId, pair.henId);
+      document.getElementById('pairModal').classList.remove('hidden');
+    }
+
+    function closeAllParentPickerMenus() {
+      const cockMenu = document.getElementById('pairCockPickerMenu');
+      const henMenu = document.getElementById('pairHenPickerMenu');
+      if (cockMenu) cockMenu.classList.add('hidden');
+      if (henMenu) henMenu.classList.add('hidden');
+    }
+
+    function toggleParentPickerMenu(role) {
+      const targetMenuId = role === 'cock' ? 'pairCockPickerMenu' : 'pairHenPickerMenu';
+      const otherMenuId = role === 'cock' ? 'pairHenPickerMenu' : 'pairCockPickerMenu';
+      const targetMenu = document.getElementById(targetMenuId);
+      const otherMenu = document.getElementById(otherMenuId);
+      if (otherMenu) otherMenu.classList.add('hidden');
+      if (targetMenu) targetMenu.classList.toggle('hidden');
+    }
+
+    function renderParentPickerDisplay(role, bird) {
+      const displayEl = document.getElementById(role === 'cock' ? 'pairCockPickerDisplay' : 'pairHenPickerDisplay');
+      if (!displayEl) return;
+      if (!bird) {
+        displayEl.innerHTML = `<span class="text-sm text-zinc-400">${role === 'cock' ? 'Select Sire...' : 'Select Dam...'}</span>`;
+        return;
+      }
+      const ringText = formatBirdRingPlain(bird);
+      const producerText = (bird.bredBy || '').trim();
+      displayEl.innerHTML = `
+        <span class="text-sm font-extrabold text-white leading-tight">${escapeHtml(ringText)}</span>
+        ${producerText ? `<span class="text-xs text-zinc-300 leading-snug break-words">${escapeHtml(producerText)}</span>` : ''}
+      `;
+    }
+
+    function selectParentBird(role, birdId) {
+      const inputEl = document.getElementById(role === 'cock' ? 'pairCock' : 'pairHen');
+      const bird = appState.stock.find(b => b.id === birdId);
+      if (inputEl) inputEl.value = bird ? bird.id : '';
+      renderParentPickerDisplay(role, bird || null);
+      closeAllParentPickerMenus();
+    }
+
+    function populatePairBirdSelects(selectedCockId = '', selectedHenId = '') {
+      const cocks = appState.stock.filter(b => b.gender === 'male');
+      const hens = appState.stock.filter(b => b.gender === 'female');
+      const cockInput = document.getElementById('pairCock');
+      const henInput = document.getElementById('pairHen');
+      const cockMenu = document.getElementById('pairCockPickerMenu');
+      const henMenu = document.getElementById('pairHenPickerMenu');
+
+      const buildMenuHtml = (birds, role, selectedId) => {
+        if (!birds.length) {
+          return `<div class="px-3 py-2 text-xs text-zinc-400">No birds available</div>`;
+        }
+        return birds.map(b => {
+          const ringText = formatBirdRingPlain(b);
+          const producerText = (b.bredBy || '').trim();
+          const isSelected = b.id === selectedId;
+          const activeBorder = isSelected ? 'border-white/50 bg-charcoal' : 'border-zinc-800 bg-charcoal/80 hover:border-zinc-600';
+          return `
+            <button type="button" onclick="selectParentBird('${role}', '${escapeHtml(b.id)}')" class="w-full text-left rounded-xl border ${activeBorder} px-3 py-2.5 flex flex-col gap-1 cursor-pointer transition">
+              <span class="text-sm font-extrabold text-white leading-tight">${escapeHtml(ringText)}</span>
+              ${producerText ? `<span class="text-xs text-zinc-300 leading-snug break-words">${escapeHtml(producerText)}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+      };
+
+      const validCock = cocks.find(b => b.id === selectedCockId) || null;
+      const validHen = hens.find(b => b.id === selectedHenId) || null;
+
+      if (cockInput) cockInput.value = validCock ? validCock.id : '';
+      if (henInput) henInput.value = validHen ? validHen.id : '';
+      if (cockMenu) cockMenu.innerHTML = buildMenuHtml(cocks, 'cock', validCock ? validCock.id : '');
+      if (henMenu) henMenu.innerHTML = buildMenuHtml(hens, 'hen', validHen ? validHen.id : '');
+
+      renderParentPickerDisplay('cock', validCock);
+      renderParentPickerDisplay('hen', validHen);
+    }
+
+    function closePairModal() {
+      closeAllParentPickerMenus();
+      const modal = document.getElementById('pairModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handlePairSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingPairId').value.trim();
+      const pairObj = {
+        id: editId || ('pair_' + Date.now()),
+        origin: document.getElementById('pairOrigin').value.trim().toUpperCase(),
+        year: document.getElementById('pairYear').value.trim(),
+        ring: document.getElementById('pairRing').value.trim(),
+        gender: document.getElementById('pairGender').value || '',
+        cockId: document.getElementById('pairCock').value,
+        henId: document.getElementById('pairHen').value,
+        notes: document.getElementById('pairNotes').value.trim()
+      };
+      if (editId) {
+        const idx = appState.breeding.findIndex(p => p.id === editId);
+        if (idx !== -1) appState.breeding[idx] = pairObj;
+      } else {
+        appState.breeding.push(pairObj);
+      }
+      saveState(true);
+      closePairModal();
+      renderBreedingList();
+      showToast('Pair saved');
+    }
+
+    function deletePair(pairId) {
+      openDeleteConfirmModal(() => {
+        appState.breeding = appState.breeding.filter(p => p.id !== pairId);
+        saveState(true);
+        renderBreedingList();
+        showToast('Pair deleted');
+      });
+    }
+
+    function buildBreedingPedigreeBird(pair) {
+      const cock = appState.stock.find(b => b.id === pair.cockId);
+      const hen = appState.stock.find(b => b.id === pair.henId);
+      const cockAnc = (cock && cock.ancestors) || {};
+      const henAnc = (hen && hen.ancestors) || {};
+      const detailsParts = [pair.notes || ''].filter(Boolean);
+
+      return {
+        id: `breeding_ped_${pair.id}`,
+        bredBy: 'Mahmoud Awad - زيركون',
+        origin: pair.origin || '',
+        year: pair.year || '',
+        ring: pair.ring || '',
+        gender: pair.gender || 'male',
+        color: '',
+        details: detailsParts.join('\n'),
+        notes: '',
+        ancestors: {
+          gen2_sire_year: cock ? [cock.origin, cock.year].filter(Boolean).join(' ') : '',
+          gen2_sire_ring: cock ? (cock.ring || '') : '',
+          gen2_sire: cock ? [cock.color, cock.details].filter(Boolean).join('\n') : '',
+          gen2_dam_year: hen ? [hen.origin, hen.year].filter(Boolean).join(' ') : '',
+          gen2_dam_ring: hen ? (hen.ring || '') : '',
+          gen2_dam: hen ? [hen.color, hen.details].filter(Boolean).join('\n') : '',
+          gen3_ss_year: cockAnc.gen2_sire_year || '',
+          gen3_ss_ring: cockAnc.gen2_sire_ring || '',
+          gen3_ss: cockAnc.gen2_sire || '',
+          gen3_sd_year: cockAnc.gen2_dam_year || '',
+          gen3_sd_ring: cockAnc.gen2_dam_ring || '',
+          gen3_sd: cockAnc.gen2_dam || '',
+          gen3_ds_year: henAnc.gen2_sire_year || '',
+          gen3_ds_ring: henAnc.gen2_sire_ring || '',
+          gen3_ds: henAnc.gen2_sire || '',
+          gen3_dd_year: henAnc.gen2_dam_year || '',
+          gen3_dd_ring: henAnc.gen2_dam_ring || '',
+          gen3_dd: henAnc.gen2_dam || '',
+          gen4_1_year: cockAnc.gen3_ss_year || '',
+          gen4_1_ring: cockAnc.gen3_ss_ring || '',
+          gen4_1: cockAnc.gen3_ss || '',
+          gen4_2_year: cockAnc.gen3_sd_year || '',
+          gen4_2_ring: cockAnc.gen3_sd_ring || '',
+          gen4_2: cockAnc.gen3_sd || '',
+          gen4_3_year: cockAnc.gen3_ds_year || '',
+          gen4_3_ring: cockAnc.gen3_ds_ring || '',
+          gen4_3: cockAnc.gen3_ds || '',
+          gen4_4_year: cockAnc.gen3_dd_year || '',
+          gen4_4_ring: cockAnc.gen3_dd_ring || '',
+          gen4_4: cockAnc.gen3_dd || '',
+          gen4_5_year: henAnc.gen3_ss_year || '',
+          gen4_5_ring: henAnc.gen3_ss_ring || '',
+          gen4_5: henAnc.gen3_ss || '',
+          gen4_6_year: henAnc.gen3_sd_year || '',
+          gen4_6_ring: henAnc.gen3_sd_ring || '',
+          gen4_6: henAnc.gen3_sd || '',
+          gen4_7_year: henAnc.gen3_ds_year || '',
+          gen4_7_ring: henAnc.gen3_ds_ring || '',
+          gen4_7: henAnc.gen3_ds || '',
+          gen4_8_year: henAnc.gen3_dd_year || '',
+          gen4_8_ring: henAnc.gen3_dd_ring || '',
+          gen4_8: henAnc.gen3_dd || ''
+        }
+      };
+    }
+
+    function openBreedingPairPedigree(pairId) {
+      const pair = appState.breeding.find(p => p.id === pairId);
+      if (!pair) return;
+      const tempBird = buildBreedingPedigreeBird(pair);
+      appState.stock.push(tempBird);
+      try {
+        generateAndOpenPedigreeImage(tempBird.id);
+      } finally {
+        appState.stock = appState.stock.filter(b => b.id !== tempBird.id);
+      }
+    }
+
+    function copyBreedingPairToStock(pairId) {
+      const pair = appState.breeding.find(p => p.id === pairId);
+      if (!pair) return;
+      const newBird = buildBreedingPedigreeBird(pair);
+      newBird.id = 'bird_' + Date.now();
+      appState.stock.push(newBird);
+      saveState(true);
+      showToast('Copied to Stock');
+    }
+
+    function renderBreedingList() {
+      const container = document.getElementById('breedingListContainer');
+      if (!container) return;
+      const query = (document.getElementById('breedingSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = appState.breeding.filter(p => {
+        if (!query) return true;
+        return [p.origin, p.year, p.ring, p.date, p.notes].filter(Boolean).join(' ').toLowerCase().includes(query);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="bg-charcoal border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400">No breeding pairs found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(pair => `
+        <div class="bg-charcoal border border-white/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xl">
+          <div onclick="openBreedingPairPedigree('${escapeHtml(pair.id)}')" class="text-sm font-extrabold text-white truncate cursor-pointer flex-1 py-0.5">
+            ${formatRedPrefixRing(pair.origin, pair.year, pair.ring)}
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="copyBreedingPairToStock('${escapeHtml(pair.id)}')" class="px-2 py-0.5 rounded-md bg-blue-600/25 border border-blue-400/60 text-[10px] text-blue-200 font-bold cursor-pointer">To Stock</button>
+            <button type="button" onclick="openEditPairModal('${escapeHtml(pair.id)}')" class="px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-600 text-[10px] text-white font-bold cursor-pointer">Edit</button>
+            <button type="button" onclick="deletePair('${escapeHtml(pair.id)}')" class="px-2 py-0.5 rounded-md bg-red-900 border border-red-700 text-[10px] text-red-100 font-bold cursor-pointer">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== FEED ====================
+    function renderFeedMixes() {
+      const container = document.getElementById('feedMixesContainer');
+      if (!container) return;
+      if (!appState.feedMixes.length) {
+        container.innerHTML = `<div class="bg-charcoal border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400">لا توجد خلطات علف بعد.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.feedMixes.map(mix => `
+        <div class="bg-charcoal border border-white/15 rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-white">${escapeHtml(mix.name)}</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openEditFeedMixModal('${escapeHtml(mix.id)}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-600 text-xs text-white font-bold cursor-pointer">تعديل</button>
+              <button type="button" onclick="deleteFeedMix('${escapeHtml(mix.id)}')" class="px-2.5 py-1 rounded-lg bg-red-900 border border-red-700 text-xs text-red-100 font-bold cursor-pointer">حذف</button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            ${(mix.items || []).map(it => `
+              <div class="bg-obsidian/80 border border-zinc-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs sm:text-sm">
+                <span class="text-zinc-200 font-semibold">${escapeHtml(it.grain)}</span>
+                <span class="text-blue-400 font-extrabold">${escapeHtml(it.weight)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addNewFeedModalRow(weight = '', grain = '') {
+      const list = document.getElementById('newFeedModalItemsList');
+      if (!list) return;
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-12 gap-2 items-center';
+      row.innerHTML = `
+        <input type="text" value="${escapeHtml(weight)}" placeholder="الكمية (مثال: 2 كجم)" class="feed-item-weight col-span-5 bg-obsidian border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+        <input type="text" value="${escapeHtml(grain)}" placeholder="نوع الحبوب" class="feed-item-grain col-span-6 bg-obsidian border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+        <button type="button" onclick="this.parentElement.remove()" class="col-span-1 text-red-400 hover:text-red-300 text-xs font-bold cursor-pointer">✕</button>
+      `;
+      list.appendChild(row);
+    }
+
+    function openNewFeedTypeModal() {
+      document.getElementById('newFeedTypeModalTitle').textContent = 'إضافة نوع جديد';
+      document.getElementById('editingFeedMixId').value = '';
+      document.getElementById('newFeedMixName').value = '';
+      const list = document.getElementById('newFeedModalItemsList');
+      if (list) list.innerHTML = '';
+      addNewFeedModalRow();
+      document.getElementById('newFeedTypeModal').classList.remove('hidden');
+    }
+
+    function openEditFeedMixModal(mixId) {
+      const mix = appState.feedMixes.find(m => m.id === mixId);
+      if (!mix) return;
+      document.getElementById('newFeedTypeModalTitle').textContent = 'تعديل الخلطة';
+      document.getElementById('editingFeedMixId').value = mix.id;
+      document.getElementById('newFeedMixName').value = mix.name || '';
+      const list = document.getElementById('newFeedModalItemsList');
+      if (list) list.innerHTML = '';
+      (mix.items || []).forEach(it => addNewFeedModalRow(it.weight, it.grain));
+      if (!mix.items || !mix.items.length) addNewFeedModalRow();
+      document.getElementById('newFeedTypeModal').classList.remove('hidden');
+    }
+
+    function closeNewFeedTypeModal() {
+      const modal = document.getElementById('newFeedTypeModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleNewFeedTypeSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingFeedMixId').value.trim();
+      const name = document.getElementById('newFeedMixName').value.trim();
+      const weights = Array.from(document.querySelectorAll('.feed-item-weight')).map(el => el.value.trim());
+      const grains = Array.from(document.querySelectorAll('.feed-item-grain')).map(el => el.value.trim());
+      const items = weights
+        .map((w, idx) => ({ weight: w, grain: grains[idx] || '' }))
+        .filter(it => it.weight || it.grain);
+
+      const mixObj = {
+        id: editId || ('feed_' + Date.now()),
+        name,
+        items
+      };
+
+      if (editId) {
+        const idx = appState.feedMixes.findIndex(m => m.id === editId);
+        if (idx !== -1) appState.feedMixes[idx] = mixObj;
+      } else {
+        appState.feedMixes.push(mixObj);
+      }
+      saveState(true);
+      closeNewFeedTypeModal();
+      renderFeedMixes();
+      showToast('تم حفظ الخلطة');
+    }
+
+    function deleteFeedMix(mixId) {
+      openDeleteConfirmModal(() => {
+        appState.feedMixes = appState.feedMixes.filter(m => m.id !== mixId);
+        saveState(true);
+        renderFeedMixes();
+        showToast('تم الحذف');
+      });
+    }
+
+    // ==================== TREATMENTS ====================
+    function renderTreatments() {
+      const container = document.getElementById('treatmentsListContainer');
+      if (!container) return;
+      if (!appState.treatments.length) {
+        container.innerHTML = `<div class="bg-charcoal border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400" dir="rtl">لا توجد علاجات مسجلة.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.treatments.map(t => `
+        <div class="bg-charcoal border border-white/15 rounded-2xl p-4 flex flex-col gap-2 shadow-xl" dir="rtl">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-white">${escapeHtml(t.name)}</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openTreatmentModal('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-600 text-xs text-white font-bold cursor-pointer">تعديل</button>
+              <button type="button" onclick="deleteTreatment('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-red-900 border border-red-700 text-xs text-red-100 font-bold cursor-pointer">حذف</button>
+            </div>
+          </div>
+          <div class="text-xs text-red-400 font-bold">الجرعة: ${escapeHtml(t.dosage)}</div>
+          <div class="text-xs sm:text-sm text-zinc-200 whitespace-pre-line bg-obsidian/80 rounded-xl p-2.5">${escapeHtml(t.usage)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openTreatmentModal(treatmentId = '') {
+      const item = treatmentId ? appState.treatments.find(t => t.id === treatmentId) : null;
+      document.getElementById('treatmentModalTitle').textContent = item ? 'تعديل علاج' : 'إضافة علاج';
+      document.getElementById('treatmentEditId').value = item ? item.id : '';
+      document.getElementById('treatmentName').value = item ? (item.name || '') : '';
+      document.getElementById('treatmentDosage').value = item ? (item.dosage || '') : '';
+      document.getElementById('treatmentUsage').value = item ? (item.usage || '') : '';
+      document.getElementById('treatmentModal').classList.remove('hidden');
+    }
+
+    function closeTreatmentModal() {
+      const modal = document.getElementById('treatmentModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleTreatmentSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('treatmentEditId').value.trim();
+      const obj = {
+        id: editId || ('treat_' + Date.now()),
+        name: document.getElementById('treatmentName').value.trim(),
+        dosage: document.getElementById('treatmentDosage').value.trim(),
+        usage: document.getElementById('treatmentUsage').value.trim()
+      };
+      if (editId) {
+        const idx = appState.treatments.findIndex(t => t.id === editId);
+        if (idx !== -1) appState.treatments[idx] = obj;
+      } else {
+        appState.treatments.push(obj);
+      }
+      saveState(true);
+      closeTreatmentModal();
+      renderTreatments();
+      showToast('تم حفظ العلاج');
+    }
+
+    function deleteTreatment(treatmentId) {
+      openDeleteConfirmModal(() => {
+        appState.treatments = appState.treatments.filter(t => t.id !== treatmentId);
+        saveState(true);
+        renderTreatments();
+        showToast('تم الحذف');
+      });
+    }
+
+    // ==================== PIGEON RACE SCHEDULE ====================
+    let activeRaceFileId = null;
+    let openScheduleWeekId = null;
+    let openWeeklyDayKey = null;
+
+    function handleRaceScheduleBack() {
+      if (openWeeklyDayKey) {
+        openWeeklyDayKey = null;
+        renderRaceSchedule();
+        return;
+      }
+      if (openScheduleWeekId) {
+        openScheduleWeekId = null;
+        renderRaceSchedule();
+        return;
+      }
+      if (activeRaceFileId) {
+        activeRaceFileId = null;
+        renderRaceSchedule();
+        return;
+      }
+      openView('homeView');
+    }
+
+    function handleRaceSchedulePrimaryAction() {
+      if (activeRaceFileId === 'weekly_schedule') {
+        openAddScheduleWeekModal();
+        return;
+      }
+      openAddRaceFileModal();
+    }
+
+    function openAddScheduleWeekModal() {
+      document.getElementById('newScheduleWeekTitle').value = '';
+      document.getElementById('addScheduleWeekModal').classList.remove('hidden');
+    }
+
+    function closeAddScheduleWeekModal() {
+      document.getElementById('addScheduleWeekModal').classList.add('hidden');
+    }
+
+    function handleAddScheduleWeekSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newScheduleWeekTitle').value.trim();
+      if (!title) return;
+      appState.scheduleWeeks.push({
+        id: 'week_' + Date.now(),
+        title,
+        days: {
+          saturday: '',
+          sunday: '',
+          monday: '',
+          tuesday: '',
+          wednesday: '',
+          thursday: '',
+          friday: ''
+        }
+      });
+      saveState(true);
+      closeAddScheduleWeekModal();
+      renderRaceSchedule();
+      showToast('تمت إضافة الأسبوع');
+    }
+
+    function openAddRaceFileModal() {
+      document.getElementById('newRaceFileTitle').value = '';
+      document.getElementById('addRaceFileModal').classList.remove('hidden');
+    }
+
+    function closeAddRaceFileModal() {
+      document.getElementById('addRaceFileModal').classList.add('hidden');
+    }
+
+    function handleAddRaceFileSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('newRaceFileTitle').value.trim();
+      if (!title) return;
+      appState.raceCustomFiles.push({
+        id: 'file_' + Date.now(),
+        title,
+        slots: [
+          { id: 'slot_' + Date.now() + '_1', title: 'الخانة الأولى', content: '' }
+        ]
+      });
+      saveState(true);
+      closeAddRaceFileModal();
+      renderRaceSchedule();
+      showToast('تمت إضافة الملف');
+    }
+
+    function openEditCustomSlotModal(fileId, slotId) {
+      const file = appState.raceCustomFiles.find(f => f.id === fileId);
+      const slot = file && file.slots.find(s => s.id === slotId);
+      if (!file || !slot) return;
+      document.getElementById('editSlotFileId').value = fileId;
+      document.getElementById('editSlotId').value = slotId;
+      document.getElementById('editSlotTitleInput').value = slot.title || '';
+      document.getElementById('editSlotContentInput').value = slot.content || '';
+      document.getElementById('editCustomSlotModal').classList.remove('hidden');
+    }
+
+    function closeEditCustomSlotModal() {
+      document.getElementById('editCustomSlotModal').classList.add('hidden');
+    }
+
+    function handleEditCustomSlotSubmit(e) {
+      e.preventDefault();
+      const fileId = document.getElementById('editSlotFileId').value;
+      const slotId = document.getElementById('editSlotId').value;
+      const file = appState.raceCustomFiles.find(f => f.id === fileId);
+      const slot = file && file.slots.find(s => s.id === slotId);
+      if (!file || !slot) return;
+      slot.title = document.getElementById('editSlotTitleInput').value.trim() || slot.title;
+      slot.content = document.getElementById('editSlotContentInput').value;
+      saveState(true);
+      closeEditCustomSlotModal();
+      renderRaceSchedule();
+      showToast('تم الحفظ');
+    }
+
+    function addCustomSlotToFile(fileId) {
+      const file = appState.raceCustomFiles.find(f => f.id === fileId);
+      if (!file) return;
+      file.slots.push({
+        id: 'slot_' + Date.now(),
+        title: `خانة ${file.slots.length + 1}`,
+        content: ''
+      });
+      saveState(false);
+      renderRaceSchedule();
+    }
+
+    function updateWeeklyDayContent(weekId, dayKey, value) {
+      const week = appState.scheduleWeeks.find(w => w.id === weekId);
+      if (!week) return;
+      week.days[dayKey] = value;
+      saveState(false);
+    }
+
+    function renderRaceSchedule() {
+      const container = document.getElementById('raceScheduleListContainer');
+      const headerTitle = document.getElementById('raceScheduleHeaderTitle');
+      const primaryBtn = document.getElementById('raceSchedulePrimaryActionBtn');
+      if (!container) return;
+
+      if (!activeRaceFileId) {
+        if (headerTitle) headerTitle.textContent = 'PIGEON RACE';
+        if (primaryBtn) primaryBtn.textContent = '+ إضافة ملف';
+
+        container.innerHTML = `
+          <div onclick="activeRaceFileId='weekly_schedule'; openScheduleWeekId=null; openWeeklyDayKey=null; renderRaceSchedule();" class="bg-charcoal border border-blue-500/40 rounded-2xl p-4 flex items-center justify-between cursor-pointer shadow-xl">
+            <div class="font-extrabold text-white text-sm sm:text-base">الجدول الأسبوعي</div>
+            <span class="text-blue-400 text-xs font-bold">فتح ←</span>
+          </div>
+          ${appState.raceCustomFiles.map(file => `
+            <div onclick="activeRaceFileId='${escapeHtml(file.id)}'; renderRaceSchedule();" class="bg-charcoal border border-red-700/40 rounded-2xl p-4 flex items-center justify-between cursor-pointer shadow-xl">
+              <div class="font-extrabold text-white text-sm sm:text-base">${escapeHtml(file.title)}</div>
+              <span class="text-red-400 text-xs font-bold">فتح ←</span>
+            </div>
+          `).join('')}
+        `;
+        return;
+      }
+
+      if (activeRaceFileId === 'weekly_schedule') {
+        if (headerTitle) headerTitle.textContent = 'الجدول الأسبوعي';
+        if (primaryBtn) primaryBtn.textContent = '+ أسبوع';
+
+        if (!openScheduleWeekId) {
+          container.innerHTML = appState.scheduleWeeks.map(week => `
+            <div onclick="openScheduleWeekId='${escapeHtml(week.id)}'; openWeeklyDayKey=null; renderRaceSchedule();" class="bg-charcoal border border-white/15 rounded-2xl p-4 flex items-center justify-between cursor-pointer shadow-xl">
+              <div class="font-extrabold text-white text-sm sm:text-base">${escapeHtml(week.title)}</div>
+              <span class="text-zinc-300 text-xs font-bold">فتح ←</span>
+            </div>
+          `).join('');
+          return;
+        }
+
+        const week = appState.scheduleWeeks.find(w => w.id === openScheduleWeekId);
+        if (!week) {
+          openScheduleWeekId = null;
+          renderRaceSchedule();
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="bg-charcoal border border-white/15 rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+            <div class="font-extrabold text-base text-white border-b border-zinc-800 pb-2">${escapeHtml(week.title)}</div>
+            ${WEEKLY_DAYS.map(day => {
+              const val = (week.days && week.days[day.key]) || '';
+              return `
+                <div class="bg-obsidian/80 border border-zinc-800 rounded-xl p-3 flex flex-col gap-1.5">
+                  <div class="text-xs font-extrabold text-blue-400">${escapeHtml(day.label)}</div>
+                  <textarea rows="2" onchange="updateWeeklyDayContent('${escapeHtml(week.id)}', '${escapeHtml(day.key)}', this.value)" placeholder="اكتب برنامج اليوم..." class="w-full bg-charcoal border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">${escapeHtml(val)}</textarea>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const file = appState.raceCustomFiles.find(f => f.id === activeRaceFileId);
+      if (!file) {
+        activeRaceFileId = null;
+        renderRaceSchedule();
+        return;
+      }
+
+      if (headerTitle) headerTitle.textContent = file.title;
+      if (primaryBtn) primaryBtn.textContent = '+ إضافة ملف';
+
+      container.innerHTML = `
+        <div class="flex justify-end">
+          <button type="button" onclick="addCustomSlotToFile('${escapeHtml(file.id)}')" class="px-3 py-1.5 rounded-xl bg-blue-600/25 border border-blue-400/60 text-blue-200 text-xs font-bold cursor-pointer">+ إضافة خانة</button>
+        </div>
+        ${(file.slots || []).map(slot => `
+          <div class="bg-charcoal border border-white/15 rounded-2xl p-4 flex flex-col gap-2 shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-sm text-white">${escapeHtml(slot.title)}</div>
+              <button type="button" onclick="openEditCustomSlotModal('${escapeHtml(file.id)}', '${escapeHtml(slot.id)}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-600 text-xs text-white font-bold cursor-pointer">تعديل</button>
+            </div>
+            <div class="text-xs sm:text-sm text-zinc-200 whitespace-pre-line bg-obsidian/80 rounded-xl p-2.5 min-h-[44px]">${escapeHtml(slot.content || 'لا يوجد محتوى')}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    // ==================== PEDIGREE IMAGE GENERATOR ====================
+    function generateAndOpenPedigreeImage(birdId) {
+      const bird = appState.stock.find(b => b.id === birdId);
+      if (!bird) return;
+      const anc = bird.ancestors || {};
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 1040;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Header positioned higher with slightly larger typography
+      ctx.fillStyle = '#111318';
+      ctx.font = '800 28px Inter, sans-serif';
+      ctx.fillText('LOFT MAHMOUD AWAD', 48, 38);
+
+      // Dark red matching female ring prefix (#991B1B)
+      ctx.fillStyle = '#991B1B';
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.fillText('Tanta • 01069696229', 48, 66);
+
+      ctx.fillStyle = '#111318';
+      ctx.font = '800 26px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatBirdRingPlain(bird), canvas.width - 48, 48);
+      ctx.textAlign = 'left';
+
+      const topY = 108;
+      const totalH = 902;
+
+      function wrapLineToWidth(text, maxWidth) {
+        const clean = String(text || '').trim();
+        if (!clean) return [''];
+        if (ctx.measureText(clean).width <= maxWidth) return [clean];
+
+        const words = clean.split(/\s+/);
+        const lines = [];
+        let current = '';
+
+        for (let i = 0; i < words.length; i++) {
+          let word = words[i];
+          if (ctx.measureText(word).width > maxWidth) {
+            if (current) {
+              lines.push(current);
+              current = '';
+            }
+            let chunk = '';
+            for (let c = 0; c < word.length; c++) {
+              const testChunk = chunk + word[c];
+              if (ctx.measureText(testChunk).width > maxWidth && chunk) {
+                lines.push(chunk);
+                chunk = word[c];
+              } else {
+                chunk = testChunk;
+              }
+            }
+            if (chunk) current = chunk;
+            continue;
+          }
+
+          const candidate = current ? `${current} ${word}` : word;
+          if (ctx.measureText(candidate).width <= maxWidth) {
+            current = candidate;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        }
+
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function drawBox(x, y, w, h, gender, title, subtitle, body, titleColorOverride = '') {
+        ctx.save();
+        ctx.fillStyle = gender === 'female' ? '#FDF6F6' : '#F6F9FD';
+        ctx.strokeStyle = gender === 'female' ? '#FCA5A5' : '#93C5FD';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+
+        // Clip all text strictly within the inner bounds of the box
+        const padX = 12;
+        const padY = 10;
+        const maxTextW = Math.max(20, w - padX * 2);
+        const maxBottomY = y + h - padY;
+        ctx.beginPath();
+        ctx.rect(x + 2, y + 2, Math.max(10, w - 4), Math.max(10, h - 4));
+        ctx.clip();
+
+        let curY = y + padY + 15;
+
+        if (title) {
+          ctx.fillStyle = titleColorOverride || (gender === 'female' ? '#991B1B' : '#1E40AF');
+          ctx.font = '800 20px Inter, sans-serif';
+          const titleLines = wrapLineToWidth(title, maxTextW);
+          for (let i = 0; i < titleLines.length; i++) {
+            if (curY > maxBottomY) break;
+            ctx.fillText(titleLines[i], x + padX, curY);
+            curY += 24;
+          }
+        }
+
+        if (subtitle && curY <= maxBottomY) {
+          ctx.fillStyle = '#111827';
+          ctx.font = '800 18px Inter, sans-serif';
+          const subLines = wrapLineToWidth(subtitle, maxTextW);
+          for (let i = 0; i < subLines.length; i++) {
+            if (curY > maxBottomY) break;
+            ctx.fillText(subLines[i], x + padX, curY);
+            curY += 22;
+          }
+        }
+
+        if (body && curY <= maxBottomY) {
+          ctx.fillStyle = '#27272A';
+          ctx.font = '600 17px Inter, sans-serif';
+          const rawParagraphs = String(body).split('\n');
+          for (let p = 0; p < rawParagraphs.length; p++) {
+            const wrapped = wrapLineToWidth(rawParagraphs[p], maxTextW);
+            for (let l = 0; l < wrapped.length; l++) {
+              if (curY > maxBottomY) break;
+              ctx.fillText(wrapped[l], x + padX, curY);
+              curY += 21;
+            }
+            if (curY > maxBottomY) break;
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // Main bird box centered vertically (ring in black, without bredBy producer name)
+      const mainW = 285;
+      const mainH = 520;
+      const mainY = topY + Math.round((totalH - mainH) / 2);
+      drawBox(
+        40,
+        mainY,
+        mainW,
+        mainH,
+        bird.gender || 'male',
+        formatBirdRingPlain(bird),
+        '',
+        [bird.color, bird.details].filter(Boolean).join('\n'),
+        '#111111'
+      );
+
+      // Gen 2 (Sire & Dam)
+      const g2X = 339;
+      const g2W = 352;
+      const g2H = Math.round((totalH - 12) / 2);
+      drawBox(
+        g2X,
+        topY,
+        g2W,
+        g2H,
+        'male',
+        [anc.gen2_sire_year, anc.gen2_sire_ring].filter(Boolean).join(' - '),
+        '',
+        anc.gen2_sire || ''
+      );
+      drawBox(
+        g2X,
+        topY + g2H + 12,
+        g2W,
+        g2H,
+        'female',
+        [anc.gen2_dam_year, anc.gen2_dam_ring].filter(Boolean).join(' - '),
+        '',
+        anc.gen2_dam || ''
+      );
+
+      // Gen 3 (4 boxes)
+      const g3X = 705;
+      const g3W = 382;
+      const g3H = Math.round((totalH - 18) / 4);
+      const g3Defs = [
+        { key: 'gen3_ss', gender: 'male' },
+        { key: 'gen3_sd', gender: 'female' },
+        { key: 'gen3_ds', gender: 'male' },
+        { key: 'gen3_dd', gender: 'female' }
+      ];
+      g3Defs.forEach((d, idx) => {
+        drawBox(
+          g3X,
+          topY + idx * (g3H + 6),
+          g3W,
+          g3H,
+          d.gender,
+          [anc[`${d.key}_year`], anc[`${d.key}_ring`]].filter(Boolean).join(' - '),
+          '',
+          anc[d.key] || ''
+        );
+      });
+
+      // Gen 4 (8 boxes)
+      const g4X = 1101;
+      const g4W = 459;
+      const g4H = Math.round((totalH - 21) / 8);
+      for (let i = 1; i <= 8; i++) {
+        const key = `gen4_${i}`;
+        const gender = i % 2 === 1 ? 'male' : 'female';
+        drawBox(
+          g4X,
+          topY + (i - 1) * (g4H + 3),
+          g4W,
+          g4H,
+          gender,
+          [anc[`${key}_year`], anc[`${key}_ring`]].filter(Boolean).join(' - '),
+          '',
+          anc[key] || ''
+        );
+      }
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const imgEl = document.getElementById('pedigreeGeneratedImageEl');
+      const dlLink = document.getElementById('downloadPedigreeImageLink');
+      const titleEl = document.getElementById('pedigreeImageModalTitle');
+      if (imgEl) imgEl.src = dataUrl;
+      if (dlLink) {
+        dlLink.href = dataUrl;
+        dlLink.download = `LOFT-MAHMOUD-AWAD-${formatBirdRingPlain(bird) || 'Pedigree'}.png`;
+      }
+      if (titleEl) titleEl.textContent = `Pedigree — ${formatBirdRingPlain(bird)}`;
+      document.getElementById('pedigreeImageViewerModal').classList.remove('hidden');
+    }
+
+    function closePedigreeImageModal() {
+      const modal = document.getElementById('pedigreeImageViewerModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function printPedigreeImageModal() {
+      window.print();
+    }
+
+    updateBadges();
+  </script>
+</body>
+</html>
